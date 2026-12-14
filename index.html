@@ -27,7 +27,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;family=Space+Grotesk:wght@700;800&amp;display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="manifest" href="site.webmanifest" />
-  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/style.css?v=3" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -72,12 +72,16 @@
         </ul>
       </div>
       <div class="hero-specimen" aria-hidden="true">
-        <p class="specimen-label">Character ramps</p>
-        <pre><span class="ramp-line"><b>@%#</b>*+=-:. </span>
-<span class="ramp-line">█▓▒░ ░▒▓█</span>
-<span class="ramp-line"><b>01</b>#@*+=-:. </span>
-<span class="ramp-line"> . . . . . .</span>
-<span class="ramp-line">#+-. #-+. #+-</span></pre>
+        <p class="specimen-label">Character ramps <span>dense → light</span></p>
+        <div class="specimen-rows">
+          <div class="specimen-row"><span class="specimen-name">Standard</span><span class="specimen-ramp"><b>@%#</b>*+=-:. <b>@%#</b>*+=-:.</span></div>
+          <div class="specimen-row"><span class="specimen-name">Blocks</span><span class="specimen-ramp specimen-blocks"><i class="block-100">█</i><i class="block-82">█</i><i class="block-64">▓</i><i class="block-46">▒</i><i class="block-28">░</i><i class="block-28">░</i><i class="block-46">▒</i><i class="block-64">▓</i><i class="block-82">█</i><i class="block-100">█</i></span></div>
+          <div class="specimen-row"><span class="specimen-name">Matrix</span><span class="specimen-ramp"><b>01</b>#@*+=-:. <b>01</b>#@*+=-:.</span></div>
+          <div class="specimen-row"><span class="specimen-name">Dense</span><span class="specimen-ramp">$@B%8&amp;WM#*oahkbdpqwm</span></div>
+          <div class="specimen-row"><span class="specimen-name">Dots</span><span class="specimen-ramp specimen-dots">● ● ● · · · . . .</span></div>
+          <div class="specimen-row"><span class="specimen-name">Geometric</span><span class="specimen-ramp">#+-. #-+. #+-. #-+.</span></div>
+        </div>
+        <p class="specimen-foot">Seven ramps, or type your own.</p>
       </div>
     </div>
   </section>
@@ -158,11 +162,11 @@
               </div>
 
               <div class="control-group">
-                <label class="control-label" for="cols-range"><span>Grid resolution (columns)</span><span class="control-value" id="cols-val">135 cols</span></label>
+                <label class="control-label" for="cols-range"><span>Columns</span><span class="control-value" id="cols-val">135 cols</span></label>
                 <input type="range" id="cols-range" min="40" max="240" step="5" value="135" />
               </div>
               <div class="control-group">
-                <label class="control-label" for="font-range"><span>Glyph font size</span><span class="control-value" id="font-val">12px</span></label>
+                <label class="control-label" for="font-range"><span>Font size</span><span class="control-value" id="font-val">12px</span></label>
                 <input type="range" id="font-range" min="6" max="22" step="1" value="12" />
               </div>
               <div class="control-group">
@@ -174,7 +178,7 @@
                 <input type="range" id="contrast-range" min="0.5" max="2.2" step="0.05" value="1.1" />
               </div>
               <div class="control-group">
-                <label class="control-label" for="saturation-range"><span>Colour saturation</span><span class="control-value" id="saturation-val">115%</span></label>
+                <label class="control-label" for="saturation-range"><span>Saturation</span><span class="control-value" id="saturation-val">115%</span></label>
                 <input type="range" id="saturation-range" min="0" max="2.5" step="0.05" value="1.15" />
               </div>
 
@@ -192,7 +196,7 @@
 
               <div class="control-row-2 control-group">
                 <div>
-                  <label class="control-label" for="bg-color"><span>Canvas background</span></label>
+                  <label class="control-label" for="bg-color"><span>Background</span></label>
                   <input type="color" id="bg-color" value="#04060c" />
                 </div>
                 <div>
@@ -202,11 +206,11 @@
               </div>
 
               <div class="toggle-grid">
-                <label class="toggle-chip"><input type="checkbox" id="invert-check" /> Invert image</label>
-                <label class="toggle-chip"><input type="checkbox" id="reverse-check" /> Reverse chars</label>
-                <label class="toggle-chip"><input type="checkbox" id="scanlines-check" /> CRT scanlines</label>
-                <label class="toggle-chip"><input type="checkbox" id="glow-check" /> Phosphor glow</label>
-                <label class="toggle-chip toggle-wide"><input type="checkbox" id="transparent-check" /> Transparent PNG / SVG background</label>
+                <label class="toggle-chip"><input type="checkbox" id="invert-check" /> Invert</label>
+                <label class="toggle-chip"><input type="checkbox" id="reverse-check" /> Reverse</label>
+                <label class="toggle-chip"><input type="checkbox" id="scanlines-check" /> Scanlines</label>
+                <label class="toggle-chip"><input type="checkbox" id="glow-check" /> Glow</label>
+                <label class="toggle-chip toggle-wide"><input type="checkbox" id="transparent-check" /> Transparent bg</label>
               </div>
 
               <p class="shortcut-hint">Shortcuts: <kbd>R</kbd> reset · <kbd>1</kbd>/<kbd>2</kbd>/<kbd>3</kbd> switch view · <kbd>S</kbd> share settings</p>
@@ -304,11 +308,13 @@
           <p class="card-kicker">Exports that travel</p>
           <h3>PNG, SVG, TXT and HTML</h3>
           <p>Download a scaled PNG for sharing, a vector SVG that stays sharp at poster size, plain text for terminals and READMEs, or a standalone HTML file.</p>
+          <p class="card-glyphs" aria-hidden="true">PNG SVG TXT</p>
         </article>
         <article class="feature-card bento-card spotlight reveal">
           <p class="card-kicker">Local by design</p>
           <h3>Images stay on your device</h3>
           <p>Processing runs in your browser with Canvas 2D — there is no backend to upload to. Settings may be remembered in your browser's local storage; see the <a href="privacy.html">privacy page</a> for details.</p>
+          <p class="card-glyphs" aria-hidden="true">LOCAL · 0 UPLOADS</p>
         </article>
       </div>
     </section>
@@ -335,6 +341,7 @@
       <nav aria-label="Platform">
         <h4>Platform</h4>
         <ul>
+          <li><a href="about.html">About</a></li>
           <li><a href="about.html">How it works</a></li>
           <li><a href="contact.html">Contact &amp; feedback</a></li>
           <li><a href="sitemap.xml">XML sitemap</a></li>
@@ -354,7 +361,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/ui-core.js"></script>
-  <script type="module" src="assets/js/ascii-engine.js"></script>
+  <script src="assets/js/ui-core.js?v=3"></script>
+  <script type="module" src="assets/js/ascii-engine.js?v=3"></script>
 </body>
 </html>

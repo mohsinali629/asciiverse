@@ -39,6 +39,23 @@
     }, 3000);
   };
 
+  /* --------------------------- range fills ---------------------------- */
+  /* Paint the filled portion of every range track via a --fill CSS var. */
+
+  function paintRange(input) {
+    var min = parseFloat(input.min) || 0;
+    var max = parseFloat(input.max);
+    if (!Number.isFinite(max) || max <= min) max = min + 100;
+    var value = parseFloat(input.value);
+    if (!Number.isFinite(value)) value = min;
+    var pct = Math.min(100, Math.max(0, ((value - min) / (max - min)) * 100));
+    input.style.setProperty("--fill", pct + "%");
+  }
+
+  window.updateRangeFills = function () {
+    document.querySelectorAll('input[type="range"]').forEach(paintRange);
+  };
+
   /* ------------------------- procedural demo art ----------------------- */
   /* Returns a 640×480 canvas. Keys: cyber-portrait (default), synthwave,
      quantum-orb. Unknown keys fall back to cyber-portrait. */
@@ -60,8 +77,8 @@
       // Stars
       ctx.fillStyle = "rgba(255,255,255,0.85)";
       for (var i = 0; i < 90; i++) {
-        var sx = (i * 173) % 640;
-        var sy = (i * 97) % 190;
+        var sx = 10 + ((i * 173) % 620);
+        var sy = 10 + ((i * 97) % 172);
         ctx.fillRect(sx, sy, i % 5 === 0 ? 2.4 : 1.3, i % 5 === 0 ? 2.4 : 1.3);
       }
 
@@ -113,7 +130,7 @@
 
       ctx.fillStyle = "rgba(255,255,255,0.8)";
       for (var s = 0; s < 110; s++) {
-        ctx.fillRect((s * 149) % 640, (s * 211) % 480, s % 7 === 0 ? 2.2 : 1.2, s % 7 === 0 ? 2.2 : 1.2);
+        ctx.fillRect(10 + ((s * 149) % 620), 10 + ((s * 211) % 460), s % 7 === 0 ? 2.2 : 1.2, s % 7 === 0 ? 2.2 : 1.2);
       }
 
       var glow = ctx.createRadialGradient(320, 240, 20, 320, 240, 220);
@@ -153,6 +170,10 @@
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, 640, 480);
 
+      ctx.save();
+      ctx.translate(320, 228);
+      ctx.scale(1.14, 1.14);
+      ctx.translate(-320, -228);
       ctx.strokeStyle = "#00f5d4";
       ctx.lineWidth = 8;
       ctx.beginPath();
@@ -197,6 +218,7 @@
       ctx.moveTo(165, 480);
       ctx.quadraticCurveTo(320, 355, 475, 480);
       ctx.fill();
+      ctx.restore();
     }
 
     return c;
@@ -454,6 +476,15 @@
         });
       });
     }
+
+    window.updateRangeFills();
+    document.addEventListener(
+      "input",
+      function (e) {
+        if (e.target && e.target.matches && e.target.matches('input[type="range"]')) paintRange(e.target);
+      },
+      { passive: true }
+    );
 
     var heroCanvas = document.getElementById("hero-3d-canvas");
     if (heroCanvas) initHero(heroCanvas);

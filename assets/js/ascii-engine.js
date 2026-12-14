@@ -1,6 +1,6 @@
 /* ==========================================================================
    ASCIIVERSE — canvas ASCII studio (ES module).
-   Shared logic (ramps, settings, presets, escaping) lives in ./core.mjs.
+   Shared logic (ramps, settings, presets, escaping) lives in ./core.mjs?v=3.
    Only the active view is rendered: the 6-variant matrix is debounced and
    cached, and exports render on demand at the chosen scale.
    ========================================================================== */
@@ -17,7 +17,7 @@ import {
   sanitizeSettings,
   escapeXml,
   escapeHtml,
-} from "./core.mjs";
+} from "./core.mjs?v=3";
 
 const STORAGE_KEY = "asciiverse-settings-v1";
 const MAX_FILE_BYTES = 25 * 1024 * 1024;
@@ -81,6 +81,7 @@ function saveSettingsDebounced() {
 
 /** Central path for any settings change: persist + render the active view. */
 function onSettingsChanged() {
+  syncPresetActive();
   saveSettingsDebounced();
   scheduleRender();
 }
@@ -424,6 +425,29 @@ function applyPreset(preset, extra = {}) {
   onSettingsChanged();
 }
 
+const PRESET_SHORT_NAMES = {
+  truecolor: "True Color",
+  matrix: "Matrix",
+  dots: "Dots",
+  "cyber-neon": "Cyber Neon",
+  "amber-crt": "Amber CRT",
+  blueprint: "Blueprint",
+  "mono-minimal": "Mono",
+};
+
+/** Highlight the preset whose settings exactly match the current state. */
+function syncPresetActive() {
+  if (!el.presetGallery) return;
+  const match = PRESETS.find((preset) =>
+    Object.entries(preset.settings).every(([key, value]) => state[key] === value)
+  );
+  el.presetGallery.querySelectorAll(".preset-btn").forEach((btn) => {
+    const active = Boolean(match) && btn.dataset.presetId === match.id;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", String(active));
+  });
+}
+
 function buildPresetGallery() {
   if (!el.presetGallery) return;
   el.presetGallery.replaceChildren(
@@ -432,11 +456,12 @@ function buildPresetGallery() {
       btn.type = "button";
       btn.className = "preset-btn";
       btn.dataset.presetId = preset.id;
+      btn.setAttribute("aria-pressed", "false");
       btn.title = preset.description;
       btn.setAttribute("aria-label", `${preset.name}: ${preset.description}`);
       const name = document.createElement("span");
       name.className = "preset-name";
-      name.textContent = preset.name;
+      name.textContent = PRESET_SHORT_NAMES[preset.id] || preset.name;
       const desc = document.createElement("span");
       desc.className = "preset-desc";
       desc.textContent = preset.description;
@@ -506,6 +531,8 @@ function syncControls() {
   setLabel("brightness-val", `${Math.round(state.brightness * 100)}%`);
   setLabel("contrast-val", `${Math.round(state.contrast * 100)}%`);
   setLabel("saturation-val", `${Math.round(state.saturation * 100)}%`);
+  syncPresetActive();
+  if (typeof window.updateRangeFills === "function") window.updateRangeFills();
   syncViewTabs();
 }
 
