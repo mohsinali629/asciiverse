@@ -260,7 +260,14 @@ body::before {
   padding: 6px 12px;
   border-radius: 99px;
 }
-
+.pulse-dot-nav {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #55ff00;
+  box-shadow: 0 0 8px #52ef03;
+  animation: pulseCore 1.6s infinite;
+}
 .pulse-dot {
   width: 7px;
   height: 7px;
@@ -506,7 +513,7 @@ body::before {
   gap: 16px;
 }
 
-.upload-icon-box {
+/* .upload-icon-box {
   width: 48px;
   height: 48px;
   border-radius: var(--radius-md);
@@ -517,8 +524,182 @@ body::before {
   color: var(--neon-cyan);
   font-size: 1.4rem;
   flex-shrink: 0;
+} */
+/* Main dropzone */
+.modern-dropzone {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px 26px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(0, 245, 212, 0.055),
+        rgba(0, 150, 255, 0.045),
+        rgba(124, 58, 237, 0.045)
+    );
+
+    border: 1px dashed rgba(0, 245, 212, 0.4);
+    border-radius: var(--radius-md);
+
+    transition: all 0.3s ease;
+    overflow: hidden;
 }
 
+/* Hover glow */
+.modern-dropzone:hover {
+    border-color: var(--neon-cyan);
+    background: rgba(0, 245, 212, 0.075);
+
+    box-shadow:
+        0 0 12px rgba(0, 245, 212, 0.12),
+        inset 0 0 20px rgba(0, 245, 212, 0.035);
+
+    transform: translateY(-2px);
+}
+
+/* Upload information */
+.dropzone-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* Animated icon container */
+.upload-icon-box {
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+    border-radius: 14px;
+
+    display: grid;
+    place-items: center;
+
+    background: linear-gradient(
+        145deg,
+        rgba(0, 245, 212, 0.18),
+        rgba(0, 140, 255, 0.12)
+    );
+
+    border: 1px solid rgba(0, 245, 212, 0.45);
+
+    box-shadow:
+        0 0 12px rgba(0, 245, 212, 0.12),
+        inset 0 0 12px rgba(0, 245, 212, 0.08);
+
+    animation: uploadFloat 3s ease-in-out infinite;
+
+    transition: all 0.3s ease;
+}
+
+/* SVG icon */
+.upload-icon-box img {
+    width: 25px;
+    height: 25px;
+    object-fit: contain;
+
+    filter: brightness(0) saturate(100%)
+            invert(81%) sepia(91%)
+            saturate(1200%) hue-rotate(110deg)
+            brightness(105%);
+}
+
+/* Icon hover animation */
+.modern-dropzone:hover .upload-icon-box {
+    transform: scale(1.08);
+    box-shadow:
+        0 0 20px rgba(0, 245, 212, 0.3),
+        inset 0 0 15px rgba(0, 245, 212, 0.12);
+}
+
+/* Floating animation */
+@keyframes uploadFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+/* Text styling */
+.dropzone-text {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.dropzone-text strong {
+    font-size: 1rem;
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.dropzone-text span {
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+
+/* Drag-over state */
+.modern-dropzone.drag-over {
+    border: 1px solid var(--neon-cyan);
+    background: rgba(0, 245, 212, 0.12);
+
+    box-shadow:
+        0 0 20px rgba(0, 245, 212, 0.2),
+        inset 0 0 25px rgba(0, 245, 212, 0.08);
+}
+
+.modern-dropzone.drag-over .upload-icon-box {
+    animation: uploadPulse 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes uploadPulse {
+    from {
+        transform: scale(1);
+        box-shadow: 0 0 8px rgba(0, 245, 212, 0.2);
+    }
+
+    to {
+        transform: scale(1.12);
+        box-shadow: 0 0 24px rgba(0, 245, 212, 0.5);
+    }
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+    .modern-dropzone {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 18px;
+    }
+
+    .dropzone-info {
+        align-items: flex-start;
+    }
+
+    .modern-dropzone .btn {
+        display: block;
+        text-align: center;
+        width: 100%;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .upload-icon-box,
+    .modern-dropzone.drag-over .upload-icon-box {
+        animation: none;
+    }
+
+    .modern-dropzone {
+        transition: none;
+    }
+}
 .sample-pills {
   display: flex;
   flex-wrap: wrap;
