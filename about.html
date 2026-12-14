@@ -1,134 +1,133 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>About &amp; Architecture — How ASCIIVERSE Works | 100% Client-Side Image Studio</title>
-  <meta name="description" content="Discover the engineering behind ASCIIVERSE: zero-server HTML5 Canvas pixel processing, TypedArray luminance mapping, and instant Vercel Edge delivery."/>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet"/>
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
-  <link rel="manifest" href="site.webmanifest"/>
-  <link rel="stylesheet" href="assets/css/style.css"/>
-  <meta property="og:type" content="website">
-<meta property="og:site_name" content="ASCIIVERSE">
-<meta property="og:title" content="How ASCIIVERSE Works — Technology & Architecture">
-<meta property="og:description" content="Discover the technology behind ASCIIVERSE. Explore its HTML5 Canvas ASCII engine, client-side image processing, high-performance rendering and privacy-first architecture.">
-<meta property="og:url" content="https://asciiverse-ai.vercel.app/about">
-<meta property="og:image" content="https://asciiverse-ai.vercel.app/preview.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="ASCIIVERSE technology and client-side processing architecture">
-
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ASCIIVERSE — Technology & Architecture">
-<meta name="twitter:description" content="Explore the engineering, performance and privacy-first technology powering ASCIIVERSE.">
-<meta name="twitter:image" content="https://asciiverse-ai.vercel.app/preview.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How ASCIIVERSE Works — Technology | ASCIIVERSE</title>
+  <meta name="description" content="How ASCIIVERSE works: Canvas 2D pixel sampling, luminance mapping to character ramps, and local exports — no backend and no AI models involved." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://asciiverse-ai.vercel.app/about" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ASCIIVERSE" />
+  <meta property="og:title" content="How ASCIIVERSE Works" />
+  <meta property="og:description" content="Canvas 2D, typed arrays and character ramps — the plain, honest tech behind ASCIIVERSE. No backend, no AI." />
+  <meta property="og:url" content="https://asciiverse-ai.vercel.app/about" />
+  <meta property="og:image" content="https://asciiverse-ai.vercel.app/preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="How ASCIIVERSE works" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="How ASCIIVERSE Works" />
+  <meta name="twitter:description" content="The plain, honest tech behind ASCIIVERSE: Canvas 2D and character ramps, running locally." />
+  <meta name="twitter:image" content="https://asciiverse-ai.vercel.app/preview.png" />
+  <meta name="theme-color" content="#07090f" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;family=Space+Grotesk:wght@700;800&amp;display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="manifest" href="site.webmanifest" />
+  <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
-  <div id="cyber-preloader">
-    <div class="loader-orb"><div class="loader-core"></div></div>
-    <div class="loader-text">Initializing Quantum Canvas Engine...</div>
-    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
-  </div>
-
+  <a class="skip-link" href="#main">Skip to main content</a>
   <header class="navbar">
     <div class="nav-inner">
       <a href="index.html" class="brand">
-        <img src="assets/favicon.svg" alt="ASCIIVERSE Logo"/>
+        <img src="assets/favicon.svg" alt="" width="34" height="34" />
         <span>ASCIIVERSE</span>
-        <span class="brand-badge">FREE v2.6</span>
+        <span class="brand-badge">Free · No signup</span>
       </a>
-
-      <nav class="nav-links" id="nav-links">
+      <nav class="nav-links" id="nav-links" aria-label="Primary">
         <a href="index.html">ASCII Studio</a>
         <a href="tools.html">Image Suite</a>
-        <a href="about.html" class="active">Architecture</a>
+        <a href="about.html" class="active" aria-current="page">How it works</a>
         <a href="privacy.html">Privacy</a>
         <a href="contact.html">Contact</a>
       </nav>
-
       <div class="nav-actions">
-         <span class="privacy-pill"><span class="pulse-dot-nav"></span>Live</span>
-        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation">☰</button>
+        <span class="privacy-pill"><span class="pulse-dot-nav" aria-hidden="true"></span>Runs locally</span>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">☰</button>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <article class="prose-card">
-      <span class="hero-eyebrow">SYSTEM ARCHITECTURE &amp; MISSION</span>
-      <h1>Engineered for Instant Speed &amp; Absolute Privacy</h1>
-      <div class="prose-meta">VERSION 2.6 • ZERO-BACKEND CLIENT-SIDE ARCHITECTURE</div>
+  <main class="container" id="main">
+    <article class="prose-card reveal">
+      <p class="eyebrow">How it works</p>
+      <h1>Plain browser tech, doing one job well</h1>
+      <p class="prose-meta">Static site · Canvas 2D · No backend</p>
 
-      <p>
-        <strong>ASCIIVERSE</strong> was built to solve a frustrating problem with traditional online image converters and ASCII generators: slow server upload queues, hidden paywalls, mandatory account signups, and privacy risks when uploading personal photos to unknown remote servers.
-      </p>
+      <p>ASCIIVERSE exists because most online image converters ask you to upload a file, wait in a queue, and often create an account. None of that is necessary for this job: a modern browser can do the whole thing on your own device.</p>
 
-      <h2>1. 100% Client-Side Pixel Engine</h2>
-      <p>
-        Instead of transmitting your images over the network to a backend server, ASCIIVERSE executes every pixel transformation directly inside your device's browser memory using <strong>HTML5 Canvas 2D</strong> and high-speed <code>Uint8ClampedArray</code> typed buffers.
-      </p>
+      <div class="callout">
+        <p><strong>To be clear:</strong> there is no AI here. No model analyses your image, nothing is generated by a neural network, and no server sees your files. It is arithmetic on pixels — the same idea ASCII artists have used for decades, wrapped in a tidy interface.</p>
+      </div>
+
+      <h2>How an image becomes ASCII</h2>
       <ul>
-        <li><strong>Sub-15ms ASCII Synthesis:</strong> Luminance weighting (ITU-R BT.709), contrast curves, saturation matrices, and glyph mapping execute locally at interactive frame rates.</li>
-        <li><strong>Zero Data Transmission:</strong> Your images never leave your computer or smartphone. There are no cloud storage buckets, no temporary upload folders, and zero server-side logs of your artwork.</li>
-        <li><strong>Unlimited Free Usage:</strong> Because your browser provides the compute power, ASCIIVERSE can remain 100% free with no daily file caps or watermarks.</li>
+        <li><strong>Sampling.</strong> Your image is drawn onto a small off-screen Canvas 2D surface sized to the grid you chose (for example 135 columns), and its pixels are read back as a typed array (<code>Uint8ClampedArray</code>).</li>
+        <li><strong>Adjustments.</strong> Brightness, contrast and saturation are applied per pixel, along with optional inversion.</li>
+        <li><strong>Luminance mapping.</strong> Each pixel's perceived brightness is computed with standard Rec. 709 weights (0.2126 R, 0.7152 G, 0.0722 B) and mapped to a character from the ramp you selected — denser characters for darker areas.</li>
+        <li><strong>Colour.</strong> In true-colour mode each glyph keeps its pixel's RGB value; other modes map luminance onto a fixed palette such as matrix green or amber.</li>
+        <li><strong>Rendering.</strong> Glyphs are drawn onto the visible canvas in a monospace font, with optional scanlines and glow.</li>
       </ul>
 
-      <h2>2. Multi-Format &amp; Vector Capabilities</h2>
-      <p>
-        Beyond high-resolution raster PNG rendering, ASCIIVERSE generates mathematically crisp <strong>Vector SVG</strong> documents where every ASCII character is positioned on an exact coordinate grid—allowing infinite zooming for large-format posters, code documentation, and web hero art.
-      </p>
+      <h2>Exports</h2>
+      <p>PNG exports come straight from the canvas (optionally scaled up). SVG exports place every character as a positioned text element, so the result stays sharp at any size. TXT is the raw character grid, and HTML is a small standalone page with a coloured character per span. The image tools use the same canvas approach for format conversion, resizing, filters (halftone, pixelate, glitch, duotone, Sobel edge detection, noir), palette extraction and Base64 encoding.</p>
 
-      <h2>3. Ready for Creators, Developers &amp; Designers</h2>
-      <p>
-        Whether you are crafting terminal-inspired social graphics, converting assets to next-gen WebP, generating 64×64 favicons, or extracting CSS color variables from reference artwork, ASCIIVERSE unifies all essential visual utilities in one fast workspace.
-      </p>
+      <h2>Honest limitations</h2>
+      <ul>
+        <li>Speed and maximum image size depend on your device and browser — very large photos will be slower, especially on phones.</li>
+        <li>Which output formats your browser can encode (for example WebP) varies; if a format is unsupported, the browser falls back to what it can produce.</li>
+        <li>ASCII is a lossy, stylised rendering. Fine detail and small text in the source image will not survive at low column counts.</li>
+      </ul>
+
+      <h2>Open source</h2>
+      <p>The code is public. You can read exactly what runs in your browser, report a bug, or suggest a feature on <a href="https://github.com/mohsinali629/asciiverse">GitHub</a>.</p>
     </article>
   </main>
 
   <footer class="footer">
     <div class="footer-grid">
       <div>
-        <a href="index.html" class="brand" style="margin-bottom:12px;">
-          <img src="assets/favicon.svg" alt="ASCIIVERSE Logo"/>
+        <a href="index.html" class="brand footer-brand">
+          <img src="assets/favicon.svg" alt="" width="34" height="34" />
           <span>ASCIIVERSE</span>
         </a>
-        <p style="color:var(--text-secondary);font-size:0.88rem;max-width:340px;">
-          Next-generation browser-native ASCII art generator, multi-version renderer, and universal image studio. Zero signups, zero server uploads, 100% free forever.
-        </p>
+        <p class="footer-about">A free browser-based ASCII art studio and image toolkit. No signup, and your images are processed locally on your device.</p>
       </div>
-      <div>
-        <h4>Studio Tools</h4>
+      <nav aria-label="Studio tools">
+        <h4>Studio tools</h4>
         <ul>
-          <li><a href="index.html#ascii-studio">Real-Time ASCII Studio</a></li>
-          <li><a href="index.html#ascii-studio">6-Version Variant Matrix</a></li>
-          <li><a href="tools.html">Format Converter (WebP/PNG/ICO)</a></li>
-          <li><a href="tools.html">CyberFX &amp; Halftone Lab</a></li>
+          <li><a href="index.html#ascii-studio">ASCII Studio</a></li>
+          <li><a href="index.html#ascii-studio">Six style variations</a></li>
+          <li><a href="tools.html">Format converter</a></li>
+          <li><a href="tools.html">Filters &amp; palette</a></li>
         </ul>
-      </div>
-      <div>
+      </nav>
+      <nav aria-label="Platform">
         <h4>Platform</h4>
         <ul>
-          <li><a href="about.html">How It Works &amp; Tech Stack</a></li>
-          <li><a href="contact.html">Contact &amp; Feedback</a></li>
-          <li><a href="sitemap.xml">XML Sitemap</a></li>
+          <li><a href="about.html">How it works</a></li>
+          <li><a href="contact.html">Contact &amp; feedback</a></li>
+          <li><a href="sitemap.xml">XML sitemap</a></li>
         </ul>
-      </div>
-      <div>
-        <h4>Legal &amp; Compliance</h4>
+      </nav>
+      <nav aria-label="Legal">
+        <h4>Legal</h4>
         <ul>
-          <li><a href="privacy.html">Privacy Policy</a></li>
-          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="privacy.html">Privacy policy</a></li>
+          <li><a href="terms.html">Terms of service</a></li>
         </ul>
-      </div>
+      </nav>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 ASCIIVERSE Studio. All pixel processing executes locally in your browser.</span>
-      <span>Built for Instant Vercel Edge Hosting • No Cookies Required for Processing</span>
+      <span>© 2026 ASCIIVERSE. Image processing happens locally in your browser.</span>
+      <span>Free to use · No account required</span>
     </div>
   </footer>
+
   <script src="assets/js/ui-core.js"></script>
 </body>
 </html>

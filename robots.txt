@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://asciiverse.vercel.app/sitemap.xml
+Sitemap: https://asciiverse-ai.vercel.app/sitemap.xml
