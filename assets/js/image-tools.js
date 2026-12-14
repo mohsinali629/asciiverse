@@ -5,11 +5,11 @@
    3. CyberFX filters (halftone, pixelate, glitch, duotone, sobel, noir)
    4. Dominant colour palette extractor & Base64 encoder
 
-   BMP/ICO byte encoding lives in ./core.mjs (encodeBMP / encodeICO).
+   BMP/ICO byte encoding lives in ./core.mjs?v=3 (encodeBMP / encodeICO).
    Everything runs locally in the browser; no image leaves the device.
    ========================================================================== */
 
-import { encodeBMP, encodeICO } from "./core.mjs";
+import { encodeBMP, encodeICO } from "./core.mjs?v=3";
 
 const MAX_FILE_BYTES = 25 * 1024 * 1024; // 25 MB per image
 const MAX_BATCH_FILES = 20;
@@ -816,9 +816,11 @@ function renderFilterPreview() {
       for (let x = 0; x < w; x += step) {
         const i = (y * w + x) * 4;
         const lum = (0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]) / 255;
+        const radius = step * 0.52 * lum;
+        if (radius < 0.45) continue;
         ctx.fillStyle = `rgb(${d[i]}, ${d[i + 1]}, ${d[i + 2]})`;
         ctx.beginPath();
-        ctx.arc(x + step / 2, y + step / 2, step * 0.52 * lum, 0, Math.PI * 2);
+        ctx.arc(x + step / 2, y + step / 2, radius, 0, Math.PI * 2);
         ctx.fill();
       }
     }

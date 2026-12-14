@@ -27,7 +27,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;family=Space+Grotesk:wght@700;800&amp;display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="manifest" href="site.webmanifest" />
-  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/style.css?v=3" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -58,10 +58,10 @@
       <div class="section-header page-head">
         <div>
           <p class="eyebrow">Local processing · No uploads</p>
-          <h1 class="section-title">Image <span class="gradient-text">converter &amp; tools</span></h1>
+          <h1 class="page-title">Image <span class="gradient-text">converter &amp; tools</span></h1>
           <p class="section-subtitle">Convert formats, compress, resize for social platforms, apply retro filters, and pull out a colour palette — all in your browser.</p>
         </div>
-        <div class="sample-pills" role="group" aria-label="Sample images">
+        <div class="sample-pills sample-card" role="group" aria-label="Sample images">
           <span class="sample-label">SAMPLE:</span>
           <button class="btn btn-glass btn-sm" type="button" data-tool-sample="synthwave">Synthwave</button>
           <button class="btn btn-glass btn-sm" type="button" data-tool-sample="cyber-portrait">Cyber Visor</button>
@@ -120,6 +120,11 @@
               <input type="range" id="conv-quality" min="0.1" max="1.0" step="0.02" value="0.88" />
             </div>
             <p class="mono-stats" id="conv-stats">Calculating size…</p>
+            <div class="panel-guide" aria-label="Format guide">
+              <p><strong>WebP</strong><span>Smallest files for websites</span></p>
+              <p><strong>PNG</strong><span>Lossless, keeps transparency</span></p>
+              <p><strong>ICO / BMP</strong><span>Real favicon and bitmap files</span></p>
+            </div>
             <button class="btn btn-primary btn-block" type="button" id="conv-download-btn">Convert &amp; download</button>
           </div>
           <div class="panel">
@@ -135,8 +140,13 @@
           <p class="panel-note">Pick several images and convert them all to the format and quality selected above. Files are processed one by one in your browser; nothing is uploaded.</p>
           <div class="batch-controls">
             <div class="batch-field">
-              <label class="control-label" for="batch-file-input"><span>Images to convert</span></label>
-              <input type="file" id="batch-file-input" accept="image/*" multiple />
+              <span class="control-label" id="batch-file-label"><span>Images to convert</span></span>
+              <input class="visually-hidden-file" type="file" id="batch-file-input" accept="image/*" multiple aria-labelledby="batch-file-label batch-file-hint" />
+              <label class="batch-dropzone" for="batch-file-input">
+                <span class="upload-icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m6 10 6-6 6 6"/><path d="M4 20h16"/></svg></span>
+                <span class="batch-dropzone-text"><strong>Choose images</strong><span id="batch-file-hint">Select up to 20 files — they stay on your device.</span></span>
+                <span class="btn btn-glass btn-sm" aria-hidden="true">Browse files</span>
+              </label>
             </div>
             <button class="btn btn-primary" type="button" id="batch-download-btn">Convert &amp; download all</button>
           </div>
@@ -172,6 +182,11 @@
               </div>
             </div>
             <p class="mono-stats" id="resize-dims-label"></p>
+            <div class="panel-guide" aria-label="Resize guide">
+              <p><strong>Aspect lock</strong><span>Prevents stretched output</span></p>
+              <p><strong>Presets</strong><span>Exact social and app sizes</span></p>
+              <p><strong>Export</strong><span>High-quality PNG smoothing</span></p>
+            </div>
             <button class="btn btn-primary btn-block" type="button" id="resize-download-btn">Download resized PNG</button>
           </div>
           <div class="panel">
@@ -202,6 +217,12 @@
               <label class="control-label" for="fx-intensity"><span>Effect intensity</span><span class="control-value" id="fx-int-val">55%</span></label>
               <input type="range" id="fx-intensity" min="5" max="100" step="1" value="55" />
             </div>
+            <div class="panel-guide" aria-label="Filter guide">
+              <p><strong>Halftone</strong><span>Dot size follows brightness</span></p>
+              <p><strong>Glitch</strong><span>RGB channels shift sideways</span></p>
+              <p><strong>Sobel</strong><span>Edges become glowing outlines</span></p>
+              <p><strong>Intensity</strong><span>Higher means a stronger effect</span></p>
+            </div>
             <button class="btn btn-primary btn-block" type="button" id="fx-download-btn">Export filtered PNG</button>
           </div>
           <div class="panel">
@@ -213,9 +234,9 @@
         </div>
       </section>
 
-      <section class="tool-pane" id="pane-palette" role="tabpanel" aria-label="Colour palette and Base64 encoder">
-        <div class="studio-grid">
-          <div class="panel">
+      <section class="tool-pane palette-pane" id="pane-palette" role="tabpanel" aria-label="Colour palette and Base64 encoder">
+        <div class="studio-grid palette-grid-layout">
+          <div class="panel palette-panel">
             <div class="panel-title">
               <span>Dominant colours</span>
               <button class="btn btn-outline-cyan btn-sm" type="button" id="copy-css-vars-btn">Copy CSS variables</button>
@@ -258,6 +279,7 @@
       <nav aria-label="Platform">
         <h4>Platform</h4>
         <ul>
+          <li><a href="about.html">About</a></li>
           <li><a href="about.html">How it works</a></li>
           <li><a href="contact.html">Contact &amp; feedback</a></li>
           <li><a href="sitemap.xml">XML sitemap</a></li>
@@ -277,7 +299,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/ui-core.js"></script>
-  <script type="module" src="assets/js/image-tools.js"></script>
+  <script src="assets/js/ui-core.js?v=3"></script>
+  <script type="module" src="assets/js/image-tools.js?v=3"></script>
 </body>
 </html>
