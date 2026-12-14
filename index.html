@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ASCIIVERSE — Futuristic Image to ASCII Art &amp; Multi-Version Studio (100% Free)</title>
+  <meta name="description" content="Convert any image into stunning true-color or retro ASCII art in real time. Explore 6 instant visual versions, customize character ramps, compare before/after, and export PNG, SVG, TXT, or HTML — 100% free with zero signup."/>
+  <meta name="keywords" content="image to ascii, ascii art generator, color ascii converter, custom character ascii, online image converter, free image tools, ascii svg export"/>
+  <meta name="robots" content="index, follow"/>
+  <meta property="og:title" content="ASCIIVERSE — Futuristic Image to ASCII &amp; Multi-Version Studio"/>
+  <meta property="og:description" content="100% free, zero-login browser studio to transform photos into true-color ASCII art, compare 6 live versions, and convert image formats instantly."/>
+  <meta property="og:type" content="website"/>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ASCIIVERSE Studio",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Web Browser",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Real-time browser-based Image to ASCII art studio with custom character ramps, 6-version multi-renderer, SVG/PNG export, and universal image converter."
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet"/>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
+  <link rel="manifest" href="site.webmanifest"/>
+  <link rel="stylesheet" href="assets/css/style.css"/>
+</head>
+<body>
+  <div id="cyber-preloader">
+    <div class="loader-orb"><div class="loader-core"></div></div>
+    <div class="loader-text">Initializing Quantum Canvas Engine...</div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+  </div>
+
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/favicon.svg" alt="ASCIIVERSE Logo"/>
+        <span>ASCIIVERSE</span>
+        <span class="brand-badge">FREE v2.6</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links">
+        <a href="index.html" class="active">ASCII Studio</a>
+        <a href="tools.html">Image Suite</a>
+        <a href="about.html">Architecture</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="privacy-pill"><span class="pulse-dot"></span> 100% Local • Zero Uploads</span>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <canvas id="hero-3d-canvas"></canvas>
+    <div class="hero-content">
+      <div class="hero-eyebrow">⚡ CLIENT-SIDE HTML5 CANVAS ENGINE • ZERO SIGNUP • INFINITE SCALE</div>
+      <h1>Transform Pixels Into <span class="gradient-text">Living ASCII Art</span></h1>
+      <p>
+        Upload any image or paste from your clipboard to generate ultra-crisp true-color ASCII art, inspect 6 instant artistic variations, customize character ramps in real time, and export Retina PNG, Vector SVG, or HTML.
+      </p>
+      <div class="hero-cta-row">
+        <a href="#ascii-studio" class="btn btn-cyber">Launch Live ASCII Studio ↓</a>
+        <a href="tools.html" class="btn btn-glass">Explore All Image Tools →</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-chip"><span>Render Latency</span> <strong>&lt; 12ms</strong></div>
+        <div class="stat-chip"><span>Server Uploads</span> <strong>0 Bytes</strong></div>
+        <div class="stat-chip"><span>Export Formats</span> <strong>PNG • SVG • TXT • HTML</strong></div>
+        <div class="stat-chip"><span>Account Required</span> <strong>Never</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container" id="ascii-studio">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Quantum ASCII Studio</h2>
+        <p class="section-subtitle">Drop an image, press <kbd>Ctrl+V</kbd>, or test one of our built-in cyber renders below.</p>
+      </div>
+      <div class="sample-pills">
+        <span class="sample-label">DEMO PRESETS:</span>
+        <button class="btn btn-glass btn-sm" data-sample="cyber-portrait">Cyber Visor</button>
+        <button class="btn btn-glass btn-sm" data-sample="synthwave">Synthwave Sun</button>
+        <button class="btn btn-glass btn-sm" data-sample="quantum-orb">Quantum Orb</button>
+      </div>
+    </div>
+
+    <div class="dropzone-bar" id="ascii-dropzone">
+      <div class="dropzone-info">
+        <div class="upload-icon-box">⬆</div>
+        <div>
+          <strong style="display:block;font-size:1rem;">Drag &amp; Drop Image Here or Browse File</strong>
+          <span style="font-size:0.84rem;color:var(--text-secondary);">Supports PNG, JPG, WebP, GIF, BMP, SVG — processed 100% locally in your browser.</span>
+        </div>
+      </div>
+      <div>
+        <input type="file" id="ascii-file-input" accept="image/*" hidden/>
+        <label for="ascii-file-input" class="btn btn-cyber">Select Image File</label>
+      </div>
+    </div>
+
+    <div class="studio-grid">
+      <aside class="panel">
+        <div class="panel-title">
+          <span>Synthesis Controls</span>
+          <button class="btn btn-glass btn-sm" id="reset-ascii-btn">Reset</button>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="ramp-select">
+            <span>Character Ramp Preset</span>
+          </label>
+          <select id="ramp-select">
+            <option value="standard" selected>Standard High-Detail (@%#*+=-:. )</option>
+            <option value="ultra">Ultra 70-Char Density ($@B%8&amp;WM...)</option>
+            <option value="dots">Minimalist Dots (Original Python " .........")</option>
+            <option value="blocks">Unicode Shading Blocks (█▓▒░ )</option>
+            <option value="matrix">Matrix Cyber Stream (01#@*+=-:. )</option>
+            <option value="binary">Pure Binary (10 )</option>
+            <option value="minimal">Bold Geometric (#+-. )</option>
+            <option value="custom">Custom User Ramp</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="custom-chars">
+            <span>Custom Characters (Dark → Light)</span>
+          </label>
+          <input type="text" id="custom-chars" class="mono-input" value="@%#*+=-:. " placeholder="Type any symbols, letters, or numbers..."/>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="cols-range">
+            <span>Grid Resolution (Columns)</span>
+            <span class="control-value" id="cols-val">135 cols</span>
+          </label>
+          <input type="range" id="cols-range" min="40" max="240" step="5" value="135"/>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="font-range">
+            <span>Glyph Font Size</span>
+            <span class="control-value" id="font-val">12px</span>
+          </label>
+          <input type="range" id="font-range" min="6" max="22" step="1" value="12"/>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="brightness-range">
+            <span>Brightness Gain</span>
+            <span class="control-value" id="brightness-val">115%</span>
+          </label>
+          <input type="range" id="brightness-range" min="0.4" max="2.4" step="0.05" value="1.15"/>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="contrast-range">
+            <span>Contrast Curve</span>
+            <span class="control-value" id="contrast-val">110%</span>
+          </label>
+          <input type="range" id="contrast-range" min="0.5" max="2.2" step="0.05" value="1.1"/>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="saturation-range">
+            <span>Color Saturation</span>
+            <span class="control-value" id="saturation-val">115%</span>
+          </label>
+          <input type="range" id="saturation-range" min="0" max="2.5" step="0.05" value="1.15"/>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="color-mode">
+            <span>Color Spectrum Mode</span>
+          </label>
+          <select id="color-mode">
+            <option value="truecolor" selected>True Color (Original RGB)</option>
+            <option value="cyber">Cyber-Violet to Bio-Cyan</option>
+            <option value="matrix">Matrix Phosphor Green</option>
+            <option value="amber">Retro Amber CRT Terminal</option>
+            <option value="monochrome">High-Contrast Silver Mono</option>
+            <option value="custom">Single Custom Tint</option>
+          </select>
+        </div>
+
+        <div class="control-row-2 control-group">
+          <div>
+            <label class="control-label" for="bg-color"><span>Canvas BG</span></label>
+            <input type="color" id="bg-color" value="#04060c" style="height:38px;padding:3px;cursor:pointer;"/>
+          </div>
+          <div>
+            <label class="control-label" for="custom-fg"><span>Custom Tint</span></label>
+            <input type="color" id="custom-fg" value="#00f5d4" style="height:38px;padding:3px;cursor:pointer;"/>
+          </div>
+        </div>
+
+        <div class="toggle-grid">
+          <label class="toggle-chip"><input type="checkbox" id="invert-check"/> Invert Image</label>
+          <label class="toggle-chip"><input type="checkbox" id="reverse-check"/> Reverse Chars</label>
+          <label class="toggle-chip"><input type="checkbox" id="scanlines-check"/> CRT Scanlines</label>
+          <label class="toggle-chip"><input type="checkbox" id="glow-check"/> Phosphor Glow</label>
+          <label class="toggle-chip" style="grid-column:span 2;"><input type="checkbox" id="transparent-check"/> Transparent PNG / SVG Background</label>
+        </div>
+      </aside>
+
+      <section class="panel">
+        <div class="viewport-toolbar">
+          <div class="view-tabs">
+            <button class="view-tab active" data-view="ascii">Live ASCII Canvas</button>
+            <button class="view-tab" data-view="split">Before / After Split</button>
+            <button class="view-tab" data-view="versions">6-Version Matrix ⚡</button>
+          </div>
+          <div class="telemetry-bar">
+            <span>Canvas: <strong id="tel-dims">—</strong></span>
+            <span>Glyphs: <strong id="tel-chars">—</strong></span>
+            <span>Render: <strong id="tel-time">—</strong></span>
+          </div>
+        </div>
+
+        <div class="canvas-stage" id="stage-ascii">
+          <canvas id="ascii-output-canvas"></canvas>
+        </div>
+
+        <div class="canvas-stage" id="stage-split" style="display:none;">
+          <div class="split-compare-wrap" id="split-compare-wrap">
+            <canvas id="split-ascii-canvas"></canvas>
+            <div class="split-overlay" id="split-overlay">
+              <canvas id="split-original-canvas"></canvas>
+            </div>
+            <div class="split-handle" id="split-handle">↔</div>
+          </div>
+        </div>
+
+        <div class="canvas-stage" id="stage-versions" style="display:none;">
+          <div class="versions-grid" id="versions-grid"></div>
+        </div>
+
+        <div class="export-bar">
+          <div class="export-group">
+            <button class="btn btn-cyber btn-sm" id="export-png-btn">Download PNG</button>
+            <button class="btn btn-outline-cyan btn-sm" id="export-svg-btn">Download Vector SVG</button>
+            <button class="btn btn-glass btn-sm" id="export-txt-btn">Download .TXT</button>
+            <button class="btn btn-glass btn-sm" id="export-html-btn">Download .HTML</button>
+          </div>
+          <button class="btn btn-glass btn-sm" id="copy-txt-btn">📋 Copy Raw ASCII</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="features-grid">
+      <article class="feature-card tilt-card">
+        <div class="feature-icon">⚡</div>
+        <h3>6-Version Instant Matrix</h3>
+        <p>Preview your image across six curated aesthetic engines simultaneously—from True-Color HD and Matrix Bio-Code to your classic Minimalist Dot matrix—and customize any variant with one click.</p>
+      </article>
+      <article class="feature-card tilt-card">
+        <div class="feature-icon">🧬</div>
+        <h3>Custom Character Ramps</h3>
+        <p>Define any sequence of characters, numbers, binary digits, or Unicode block elements. Reverse luminance mapping or invert pixel polarity in real time at 60 FPS.</p>
+      </article>
+      <article class="feature-card tilt-card">
+        <div class="feature-icon">📐</div>
+        <h3>Infinite-Zoom Vector SVG</h3>
+        <p>Export beyond raster pixels. Generate crisp, scalable Vector SVG files and standalone HTML documents ready for posters, web embeds, and high-DPI print.</p>
+      </article>
+      <article class="feature-card tilt-card">
+        <div class="feature-icon">🛡️</div>
+        <h3>100% Client-Side Privacy</h3>
+        <p>Powered entirely by HTML5 Canvas and TypedArrays inside your browser. Your photos never touch an external server—ensuring instant speed, zero limits, and absolute privacy.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="brand" style="margin-bottom:12px;">
+          <img src="assets/favicon.svg" alt="ASCIIVERSE Logo"/>
+          <span>ASCIIVERSE</span>
+        </a>
+        <p style="color:var(--text-secondary);font-size:0.88rem;max-width:340px;">
+          Next-generation browser-native ASCII art generator, multi-version renderer, and universal image studio. Zero signups, zero server uploads, 100% free forever.
+        </p>
+      </div>
+      <div>
+        <h4>Studio Tools</h4>
+        <ul>
+          <li><a href="index.html#ascii-studio">Real-Time ASCII Studio</a></li>
+          <li><a href="index.html#ascii-studio">6-Version Variant Matrix</a></li>
+          <li><a href="tools.html">Format Converter (WebP/PNG/ICO)</a></li>
+          <li><a href="tools.html">CyberFX &amp; Halftone Lab</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="about.html">How It Works &amp; Tech Stack</a></li>
+          <li><a href="contact.html">Contact &amp; Feedback</a></li>
+          <li><a href="sitemap.xml">XML Sitemap</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal &amp; Compliance</h4>
+        <ul>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ASCIIVERSE Studio. All pixel processing executes locally in your browser.</span>
+      <span>Built for Instant Vercel Edge Hosting • No Cookies Required for Processing</span>
+    </div>
+  </footer>
+  <script src="assets/js/ui-core.js"></script>
+  <script src="assets/js/ascii-engine.js"></script>
+</body>
+</html>

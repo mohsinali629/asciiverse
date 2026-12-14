@@ -1,0 +1,16 @@
+{
+  "name": "ASCIIVERSE \u2014 Futuristic Image & ASCII Studio",
+  "short_name": "ASCIIVERSE",
+  "description": "100% Free Client-Side ASCII Art Generator, Multi-Version Renderer, Image Converter, Resizer & CyberFX Studio.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#05070d",
+  "theme_color": "#00f5d4",
+  "icons": [
+    {
+      "src": "/assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

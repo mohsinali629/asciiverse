@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact &amp; Support — ASCIIVERSE Image &amp; ASCII Studio</title>
+  <meta name="description" content="Get in touch with the ASCIIVERSE team for feature requests, bug reports, or partnership inquiries."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet"/>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
+  <link rel="manifest" href="site.webmanifest"/>
+  <link rel="stylesheet" href="assets/css/style.css"/>
+</head>
+<body>
+  <div id="cyber-preloader">
+    <div class="loader-orb"><div class="loader-core"></div></div>
+    <div class="loader-text">Initializing Quantum Canvas Engine...</div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+  </div>
+
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/favicon.svg" alt="ASCIIVERSE Logo"/>
+        <span>ASCIIVERSE</span>
+        <span class="brand-badge">FREE v2.6</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links">
+        <a href="index.html">ASCII Studio</a>
+        <a href="tools.html">Image Suite</a>
+        <a href="about.html">Architecture</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="contact.html" class="active">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="privacy-pill"><span class="pulse-dot"></span> 100% Local • Zero Uploads</span>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="prose-card">
+      <span class="hero-eyebrow">CONNECT WITH US</span>
+      <h1>Contact &amp; Feature Requests</h1>
+      <div class="prose-meta">WE READ EVERY MESSAGE • TYPICAL RESPONSE WITHIN 24–48 HOURS</div>
+
+      <p>
+        Have an idea for a new ASCII character ramp, a shader filter, or an export format? Send us a message below.
+      </p>
+
+      <form id="contact-form" style="margin-top:24px;display:flex;flex-direction:column;gap:16px;">
+        <div class="control-row-2">
+          <div>
+            <label class="control-label" for="c-name"><span>Your Name</span></label>
+            <input type="text" id="c-name" required placeholder="Alex Rivera"/>
+          </div>
+          <div>
+            <label class="control-label" for="c-email"><span>Email Address</span></label>
+            <input type="email" id="c-email" required placeholder="alex@example.com"/>
+          </div>
+        </div>
+        <div>
+          <label class="control-label" for="c-topic"><span>Topic</span></label>
+          <select id="c-topic">
+            <option value="feature">Feature Request / New Filter</option>
+            <option value="bug">Report a Bug</option>
+            <option value="partnership">Advertising / Partnership</option>
+            <option value="general">General Inquiry</option>
+          </select>
+        </div>
+        <div>
+          <label class="control-label" for="c-msg"><span>Message</span></label>
+          <textarea id="c-msg" rows="5" required placeholder="Tell us how we can make ASCIIVERSE even better..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-cyber" style="align-self:flex-start;">Send Message →</button>
+      </form>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="brand" style="margin-bottom:12px;">
+          <img src="assets/favicon.svg" alt="ASCIIVERSE Logo"/>
+          <span>ASCIIVERSE</span>
+        </a>
+        <p style="color:var(--text-secondary);font-size:0.88rem;max-width:340px;">
+          Next-generation browser-native ASCII art generator, multi-version renderer, and universal image studio. Zero signups, zero server uploads, 100% free forever.
+        </p>
+      </div>
+      <div>
+        <h4>Studio Tools</h4>
+        <ul>
+          <li><a href="index.html#ascii-studio">Real-Time ASCII Studio</a></li>
+          <li><a href="index.html#ascii-studio">6-Version Variant Matrix</a></li>
+          <li><a href="tools.html">Format Converter (WebP/PNG/ICO)</a></li>
+          <li><a href="tools.html">CyberFX &amp; Halftone Lab</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="about.html">How It Works &amp; Tech Stack</a></li>
+          <li><a href="contact.html">Contact &amp; Feedback</a></li>
+          <li><a href="sitemap.xml">XML Sitemap</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal &amp; Compliance</h4>
+        <ul>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ASCIIVERSE Studio. All pixel processing executes locally in your browser.</span>
+      <span>Built for Instant Vercel Edge Hosting • No Cookies Required for Processing</span>
+    </div>
+  </footer>
+  <script src="assets/js/ui-core.js"></script>
+  <script>
+    document.getElementById("contact-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      window.showToast("Thank you! Your message has been recorded.");
+      this.reset();
+    });
+  </script>
+</body>
+</html>

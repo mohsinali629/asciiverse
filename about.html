@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About &amp; Architecture — How ASCIIVERSE Works | 100% Client-Side Image Studio</title>
+  <meta name="description" content="Discover the engineering behind ASCIIVERSE: zero-server HTML5 Canvas pixel processing, TypedArray luminance mapping, and instant Vercel Edge delivery."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet"/>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
+  <link rel="manifest" href="site.webmanifest"/>
+  <link rel="stylesheet" href="assets/css/style.css"/>
+</head>
+<body>
+  <div id="cyber-preloader">
+    <div class="loader-orb"><div class="loader-core"></div></div>
+    <div class="loader-text">Initializing Quantum Canvas Engine...</div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+  </div>
+
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/favicon.svg" alt="ASCIIVERSE Logo"/>
+        <span>ASCIIVERSE</span>
+        <span class="brand-badge">FREE v2.6</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links">
+        <a href="index.html">ASCII Studio</a>
+        <a href="tools.html">Image Suite</a>
+        <a href="about.html" class="active">Architecture</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="privacy-pill"><span class="pulse-dot"></span> 100% Local • Zero Uploads</span>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="prose-card">
+      <span class="hero-eyebrow">SYSTEM ARCHITECTURE &amp; MISSION</span>
+      <h1>Engineered for Instant Speed &amp; Absolute Privacy</h1>
+      <div class="prose-meta">VERSION 2.6 • ZERO-BACKEND CLIENT-SIDE ARCHITECTURE</div>
+
+      <p>
+        <strong>ASCIIVERSE</strong> was built to solve a frustrating problem with traditional online image converters and ASCII generators: slow server upload queues, hidden paywalls, mandatory account signups, and privacy risks when uploading personal photos to unknown remote servers.
+      </p>
+
+      <h2>1. 100% Client-Side Pixel Engine</h2>
+      <p>
+        Instead of transmitting your images over the network to a backend server, ASCIIVERSE executes every pixel transformation directly inside your device's browser memory using <strong>HTML5 Canvas 2D</strong> and high-speed <code>Uint8ClampedArray</code> typed buffers.
+      </p>
+      <ul>
+        <li><strong>Sub-15ms ASCII Synthesis:</strong> Luminance weighting (ITU-R BT.709), contrast curves, saturation matrices, and glyph mapping execute locally at interactive frame rates.</li>
+        <li><strong>Zero Data Transmission:</strong> Your images never leave your computer or smartphone. There are no cloud storage buckets, no temporary upload folders, and zero server-side logs of your artwork.</li>
+        <li><strong>Unlimited Free Usage:</strong> Because your browser provides the compute power, ASCIIVERSE can remain 100% free with no daily file caps or watermarks.</li>
+      </ul>
+
+      <h2>2. Multi-Format &amp; Vector Capabilities</h2>
+      <p>
+        Beyond high-resolution raster PNG rendering, ASCIIVERSE generates mathematically crisp <strong>Vector SVG</strong> documents where every ASCII character is positioned on an exact coordinate grid—allowing infinite zooming for large-format posters, code documentation, and web hero art.
+      </p>
+
+      <h2>3. Ready for Creators, Developers &amp; Designers</h2>
+      <p>
+        Whether you are crafting terminal-inspired social graphics, converting assets to next-gen WebP, generating 64×64 favicons, or extracting CSS color variables from reference artwork, ASCIIVERSE unifies all essential visual utilities in one fast workspace.
+      </p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="brand" style="margin-bottom:12px;">
+          <img src="assets/favicon.svg" alt="ASCIIVERSE Logo"/>
+          <span>ASCIIVERSE</span>
+        </a>
+        <p style="color:var(--text-secondary);font-size:0.88rem;max-width:340px;">
+          Next-generation browser-native ASCII art generator, multi-version renderer, and universal image studio. Zero signups, zero server uploads, 100% free forever.
+        </p>
+      </div>
+      <div>
+        <h4>Studio Tools</h4>
+        <ul>
+          <li><a href="index.html#ascii-studio">Real-Time ASCII Studio</a></li>
+          <li><a href="index.html#ascii-studio">6-Version Variant Matrix</a></li>
+          <li><a href="tools.html">Format Converter (WebP/PNG/ICO)</a></li>
+          <li><a href="tools.html">CyberFX &amp; Halftone Lab</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="about.html">How It Works &amp; Tech Stack</a></li>
+          <li><a href="contact.html">Contact &amp; Feedback</a></li>
+          <li><a href="sitemap.xml">XML Sitemap</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal &amp; Compliance</h4>
+        <ul>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ASCIIVERSE Studio. All pixel processing executes locally in your browser.</span>
+      <span>Built for Instant Vercel Edge Hosting • No Cookies Required for Processing</span>
+    </div>
+  </footer>
+  <script src="assets/js/ui-core.js"></script>
+</body>
+</html>
