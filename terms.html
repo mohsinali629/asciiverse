@@ -1,134 +1,132 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Terms of Service — ASCIIVERSE Image &amp; ASCII Studio</title>
-  <meta name="description" content="Terms of Service for using ASCIIVERSE free online ASCII art generator and client-side image tools."/>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet"/>
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
-  <link rel="manifest" href="site.webmanifest"/>
-  <link rel="stylesheet" href="assets/css/style.css"/>
-  <meta property="og:type" content="website">
-<meta property="og:site_name" content="ASCIIVERSE">
-<meta property="og:title" content="Terms of Service — ASCIIVERSE">
-<meta property="og:description" content="Read the ASCIIVERSE Terms of Service, including usage guidelines, free commercial usage, ownership of exported artwork and platform responsibilities.">
-<meta property="og:url" content="https://asciiverse-ai.vercel.app/terms">
-<meta property="og:image" content="https://asciiverse-ai.vercel.app/preview.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="ASCIIVERSE terms of service">
-
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Terms of Service — ASCIIVERSE">
-<meta name="twitter:description" content="Review the terms and conditions for using ASCIIVERSE.">
-<meta name="twitter:image" content="https://asciiverse-ai.vercel.app/preview.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Service | ASCIIVERSE</title>
+  <meta name="description" content="Terms for using ASCIIVERSE, the free browser-based ASCII art studio and image tools: ownership of your output, acceptable use, and warranty disclaimer." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://asciiverse-ai.vercel.app/terms" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ASCIIVERSE" />
+  <meta property="og:title" content="Terms of Service — ASCIIVERSE" />
+  <meta property="og:description" content="Ownership of your exported artwork, acceptable use, and the usual as-is disclaimer for ASCIIVERSE." />
+  <meta property="og:url" content="https://asciiverse-ai.vercel.app/terms" />
+  <meta property="og:image" content="https://asciiverse-ai.vercel.app/api/og" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="ASCIIVERSE terms of service" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Terms of Service — ASCIIVERSE" />
+  <meta name="twitter:description" content="Ownership of your output, acceptable use, and warranty disclaimer." />
+  <meta name="twitter:image" content="https://asciiverse-ai.vercel.app/api/og" />
+  <meta name="theme-color" content="#07090f" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;family=Space+Grotesk:wght@700;800&amp;display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="manifest" href="site.webmanifest" />
+  <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
-  <div id="cyber-preloader">
-    <div class="loader-orb"><div class="loader-core"></div></div>
-    <div class="loader-text">Initializing Quantum Canvas Engine...</div>
-    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
-  </div>
-
+  <a class="skip-link" href="#main">Skip to main content</a>
   <header class="navbar">
     <div class="nav-inner">
       <a href="index.html" class="brand">
-        <img src="assets/favicon.svg" alt="ASCIIVERSE Logo"/>
+        <img src="assets/favicon.svg" alt="" width="34" height="34" />
         <span>ASCIIVERSE</span>
-        <span class="brand-badge">FREE v2.6</span>
+        <span class="brand-badge">Free · No signup</span>
       </a>
-
-      <nav class="nav-links" id="nav-links">
+      <nav class="nav-links" id="nav-links" aria-label="Primary">
         <a href="index.html">ASCII Studio</a>
         <a href="tools.html">Image Suite</a>
-        <a href="about.html">Architecture</a>
+        <a href="about.html">How it works</a>
         <a href="privacy.html">Privacy</a>
         <a href="contact.html">Contact</a>
       </nav>
-
       <div class="nav-actions">
-         <span class="privacy-pill"><span class="pulse-dot-nav"></span>Live</span>
-        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation">☰</button>
+        <span class="privacy-pill"><span class="pulse-dot-nav" aria-hidden="true"></span>Runs locally</span>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">☰</button>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <article class="prose-card">
-      <span class="hero-eyebrow">LEGAL AGREEMENT</span>
+  <main class="container" id="main">
+    <article class="prose-card reveal">
+      <p class="eyebrow">Terms</p>
       <h1>Terms of Service</h1>
-      <div class="prose-meta">LAST UPDATED: DECEMBER 14, 2026</div>
+      <p class="prose-meta">Last updated 15 December 2026</p>
 
-      <p>
-        By accessing or using <strong>ASCIIVERSE</strong>, you agree to be bound by these Terms of Service. If you do not agree with any part of these terms, please discontinue use of the website.
-      </p>
+      <p>By using ASCIIVERSE you agree to these terms. If you do not agree, please do not use the site.</p>
 
-      <h2>1. Free License &amp; Ownership of Output</h2>
-      <p>
-        ASCIIVERSE is provided free of charge for both personal and commercial creative workflows. You retain <strong>100% of all intellectual property rights</strong> to the source images you load into your browser and to all ASCII art, PNGs, SVGs, text files, and converted images you export.
-      </p>
+      <h2>1. What the service is</h2>
+      <p>ASCIIVERSE is a free, browser-based set of tools for turning images into ASCII art and for converting, resizing and filtering images. Processing happens on your device; the site provides the tools, not a storage or hosting service for your files.</p>
 
-      <h2>2. User Responsibilities</h2>
-      <p>
-        You agree to use ASCIIVERSE only for lawful purposes and ensure that you possess the necessary rights or permissions for any images you process using our tools.
-      </p>
+      <h2>2. Your content and output</h2>
+      <p>You keep all rights you hold in the images you load, and you may use the ASCII art and converted files you export for personal or commercial purposes, subject to the rights in your source material. ASCIIVERSE claims no ownership over your images or your exports, and — since nothing is uploaded — it never receives a copy of them.</p>
 
-      <h2>3. Disclaimer of Warranties</h2>
-      <p>
-        ASCIIVERSE is provided on an "AS IS" and "AS AVAILABLE" basis without warranties of any kind, either express or implied, including fitness for a particular purpose or uninterrupted availability. Always keep backups of your original source files.
-      </p>
+      <h2>3. Acceptable use</h2>
+      <ul>
+        <li>Only process images you have the right to use.</li>
+        <li>Do not use the tools for unlawful purposes, or to create material that infringes someone else's rights.</li>
+        <li>Do not attempt to disrupt the site or misuse its hosting infrastructure.</li>
+      </ul>
 
-      <h2>4. Limitation of Liability</h2>
-      <p>
-        In no event shall ASCIIVERSE or its creators be liable for any indirect, incidental, or consequential damages arising out of your use or inability to use the browser-based tools provided on this site.
-      </p>
+      <h2>4. Availability and changes</h2>
+      <p>Features may be added, changed or removed, and the site may be unavailable from time to time, without notice. Export anything you want to keep — the site does not store your work for you.</p>
+
+      <h2>5. Disclaimer of warranties</h2>
+      <p>ASCIIVERSE is provided “as is” and “as available”, without warranties of any kind, express or implied, including fitness for a particular purpose. Output quality depends on your source image, settings, browser and device. Keep backups of your original files.</p>
+
+      <h2>6. Limitation of liability</h2>
+      <p>To the extent permitted by law, ASCIIVERSE and its creators are not liable for indirect, incidental or consequential damages arising from use of, or inability to use, the tools on this site.</p>
+
+      <h2>7. Third-party services</h2>
+      <p>The site is hosted on Vercel and loads fonts from Google Fonts; those services operate under their own terms. Links to GitHub or other sites are provided for convenience and are not endorsements.</p>
     </article>
   </main>
 
   <footer class="footer">
     <div class="footer-grid">
       <div>
-        <a href="index.html" class="brand" style="margin-bottom:12px;">
-          <img src="assets/favicon.svg" alt="ASCIIVERSE Logo"/>
+        <a href="index.html" class="brand footer-brand">
+          <img src="assets/favicon.svg" alt="" width="34" height="34" />
           <span>ASCIIVERSE</span>
         </a>
-        <p style="color:var(--text-secondary);font-size:0.88rem;max-width:340px;">
-          Next-generation browser-native ASCII art generator, multi-version renderer, and universal image studio. Zero signups, zero server uploads, 100% free forever.
-        </p>
+        <p class="footer-about">A free browser-based ASCII art studio and image toolkit. No signup, and your images are processed locally on your device.</p>
       </div>
-      <div>
-        <h4>Studio Tools</h4>
+      <nav aria-label="Studio tools">
+        <h4>Studio tools</h4>
         <ul>
-          <li><a href="index.html#ascii-studio">Real-Time ASCII Studio</a></li>
-          <li><a href="index.html#ascii-studio">6-Version Variant Matrix</a></li>
-          <li><a href="tools.html">Format Converter (WebP/PNG/ICO)</a></li>
-          <li><a href="tools.html">CyberFX &amp; Halftone Lab</a></li>
+          <li><a href="index.html#ascii-studio">ASCII Studio</a></li>
+          <li><a href="index.html#ascii-studio">Six style variations</a></li>
+          <li><a href="tools.html">Format converter</a></li>
+          <li><a href="tools.html">Filters &amp; palette</a></li>
         </ul>
-      </div>
-      <div>
+      </nav>
+      <nav aria-label="Platform">
         <h4>Platform</h4>
         <ul>
-          <li><a href="about.html">How It Works &amp; Tech Stack</a></li>
-          <li><a href="contact.html">Contact &amp; Feedback</a></li>
-          <li><a href="sitemap.xml">XML Sitemap</a></li>
+          <li><a href="about.html">How it works</a></li>
+          <li><a href="contact.html">Contact &amp; feedback</a></li>
+          <li><a href="sitemap.xml">XML sitemap</a></li>
         </ul>
-      </div>
-      <div>
-        <h4>Legal &amp; Compliance</h4>
+      </nav>
+      <nav aria-label="Legal">
+        <h4>Legal</h4>
         <ul>
-          <li><a href="privacy.html">Privacy Policy</a></li>
-          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="privacy.html">Privacy policy</a></li>
+          <li><a href="terms.html">Terms of service</a></li>
         </ul>
-      </div>
+      </nav>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 ASCIIVERSE Studio. All pixel processing executes locally in your browser.</span>
-      <span>Built for Instant Vercel Edge Hosting • No Cookies Required for Processing</span>
+      <span>© 2026 ASCIIVERSE. Image processing happens locally in your browser.</span>
+      <span>Free to use · No account required</span>
     </div>
   </footer>
+
   <script src="assets/js/ui-core.js"></script>
 </body>
 </html>

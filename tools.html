@@ -1,268 +1,283 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Ultimate Free Image Suite — Format Converter, Resizer, CyberFX &amp; Palette Extractor | ASCIIVERSE</title>
-  <meta name="description" content="100% free browser-based image converter (WebP, PNG, JPEG, BMP, ICO), precision resizer with social media presets, CyberFX halftone/glitch filters, and dominant color palette extractor."/>
-  <meta name="robots" content="index, follow"/>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet"/>
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
-  <link rel="manifest" href="site.webmanifest"/>
-  <link rel="stylesheet" href="assets/css/style.css"/>
-
-  <meta property="og:type" content="website">
-<meta property="og:site_name" content="ASCIIVERSE">
-<meta property="og:title" content="Free Image Converter & Editor — ASCIIVERSE">
-<meta property="og:description" content="Convert PNG, JPG, WebP and more. Compress images, resize for social media, apply CyberFX filters, extract color palettes and encode Base64. Free and private.">
-<meta property="og:url" content="https://asciiverse-ai.vercel.app/tools">
-<meta property="og:image" content="https://asciiverse-ai.vercel.app/preview.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="ASCIIVERSE universal image conversion and editing suite">
-
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Free Image Converter & Editor — ASCIIVERSE">
-<meta name="twitter:description" content="Convert, compress, resize and transform images with powerful browser-based tools.">
-<meta name="twitter:image" content="https://asciiverse-ai.vercel.app/preview.png">
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Tools: Convert, Resize &amp; Filter | ASCIIVERSE</title>
+  <meta name="description" content="Free browser image tools: convert WebP, PNG, JPEG, BMP and ICO, resize with social presets, apply filters, extract palettes. Local, no signup." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://asciiverse-ai.vercel.app/tools" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ASCIIVERSE" />
+  <meta property="og:title" content="Image Tools — ASCIIVERSE" />
+  <meta property="og:description" content="Convert, resize and filter images locally in your browser, and extract colour palettes. Free, no signup, no uploads." />
+  <meta property="og:url" content="https://asciiverse-ai.vercel.app/tools" />
+  <meta property="og:image" content="https://asciiverse-ai.vercel.app/api/og" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="ASCIIVERSE image converter and editing tools" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Image Tools — ASCIIVERSE" />
+  <meta name="twitter:description" content="Convert, resize and filter images locally in your browser. Free, no signup." />
+  <meta name="twitter:image" content="https://asciiverse-ai.vercel.app/api/og" />
+  <meta name="theme-color" content="#07090f" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;family=Space+Grotesk:wght@700;800&amp;display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="manifest" href="site.webmanifest" />
+  <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
-  <div id="cyber-preloader">
-    <div class="loader-orb"><div class="loader-core"></div></div>
-    <div class="loader-text">Initializing Quantum Canvas Engine...</div>
-    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
-  </div>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="navbar">
     <div class="nav-inner">
       <a href="index.html" class="brand">
-        <img src="assets/favicon.svg" alt="ASCIIVERSE Logo"/>
+        <img src="assets/favicon.svg" alt="" width="34" height="34" />
         <span>ASCIIVERSE</span>
-        <span class="brand-badge">FREE v2.6</span>
+        <span class="brand-badge">Free · No signup</span>
       </a>
-
-      <nav class="nav-links" id="nav-links">
+      <nav class="nav-links" id="nav-links" aria-label="Primary">
         <a href="index.html">ASCII Studio</a>
-        <a href="tools.html" class="active">Image Suite</a>
-        <a href="about.html">Architecture</a>
+        <a href="tools.html" class="active" aria-current="page">Image Suite</a>
+        <a href="about.html">How it works</a>
         <a href="privacy.html">Privacy</a>
         <a href="contact.html">Contact</a>
       </nav>
-
       <div class="nav-actions">
-         <span class="privacy-pill"><span class="pulse-dot-nav"></span>Live</span>
-        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation">☰</button>
+        <span class="privacy-pill"><span class="pulse-dot-nav" aria-hidden="true"></span>Runs locally</span>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">☰</button>
       </div>
     </div>
   </header>
 
-  <main class="container" id="ultimate-tools-hub">
-    <div class="section-header">
-      <div>
-        <span class="hero-eyebrow" style="margin-bottom:10px;">ZERO-SERVER BROWSER IMAGE WORKSTATION</span>
-        <h1 class="section-title" style="font-size:2.1rem;">Ultimate Free <span class="gradient-text">Image Converter &amp; FX Suite</span></h1>
-        <p class="section-subtitle">Convert formats, compress file sizes, resize for social platforms, apply retro shaders, and extract HEX palettes locally.</p>
-      </div>
-      <div class="sample-pills">
-        <span class="sample-label">SAMPLE IMAGE:</span>
-        <button class="btn btn-glass btn-sm" data-tool-sample="synthwave">Synthwave</button>
-        <button class="btn btn-glass btn-sm" data-tool-sample="cyber-portrait">Cyber Visor</button>
-        <button class="btn btn-glass btn-sm" data-tool-sample="quantum-orb">Quantum Orb</button>
-      </div>
-    </div>
-
-    <div class="dropzone-bar" id="tools-dropzone">
-      <div class="dropzone-info">
-        <div class="upload-icon-box">🖼️</div>
+  <main class="container" id="main">
+    <div id="ultimate-tools-hub">
+      <div class="section-header page-head">
         <div>
-          <strong style="display:block;font-size:1rem;">Load Any Image Into Workstation</strong>
-          <span style="font-size:0.84rem;color:var(--text-secondary);">Instant local processing — PNG, WebP, JPEG, GIF, BMP, SVG supported.</span>
+          <p class="eyebrow">Local processing · No uploads</p>
+          <h1 class="section-title">Image <span class="gradient-text">converter &amp; tools</span></h1>
+          <p class="section-subtitle">Convert formats, compress, resize for social platforms, apply retro filters, and pull out a colour palette — all in your browser.</p>
+        </div>
+        <div class="sample-pills" role="group" aria-label="Sample images">
+          <span class="sample-label">SAMPLE:</span>
+          <button class="btn btn-glass btn-sm" type="button" data-tool-sample="synthwave">Synthwave</button>
+          <button class="btn btn-glass btn-sm" type="button" data-tool-sample="cyber-portrait">Cyber Visor</button>
+          <button class="btn btn-glass btn-sm" type="button" data-tool-sample="quantum-orb">Orbital Rings</button>
         </div>
       </div>
-      <div>
-        <input type="file" id="tools-file-input" accept="image/*" hidden/>
-        <label for="tools-file-input" class="btn btn-cyber">Upload Image</label>
+
+      <div class="dropzone-bar" id="tools-dropzone">
+        <div class="dropzone-info">
+          <div class="upload-icon-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m6 10 6-6 6 6"/><path d="M4 20h16"/></svg>
+          </div>
+          <div class="dropzone-text">
+            <strong>Load an image to work on</strong>
+            <span>PNG, WebP, JPEG, GIF, BMP or SVG — it stays on your device.</span>
+          </div>
+        </div>
+        <div>
+          <input type="file" id="tools-file-input" accept="image/*" hidden />
+          <label for="tools-file-input" class="btn btn-primary">Select image file</label>
+        </div>
       </div>
+
+      <div class="tool-tabs-nav" role="tablist" aria-label="Image tools">
+        <button class="tool-nav-btn active" type="button" role="tab" aria-selected="true" data-pane="pane-converter">1. Converter</button>
+        <button class="tool-nav-btn" type="button" role="tab" aria-selected="false" data-pane="pane-resizer">2. Resizer</button>
+        <button class="tool-nav-btn" type="button" role="tab" aria-selected="false" data-pane="pane-filters">3. Filters</button>
+        <button class="tool-nav-btn" type="button" role="tab" aria-selected="false" data-pane="pane-palette">4. Palette &amp; Base64</button>
+      </div>
+
+      <section class="tool-pane active" id="pane-converter" role="tabpanel" aria-label="Format converter">
+        <div class="studio-grid">
+          <div class="panel">
+            <div class="panel-title"><span>Format &amp; compression</span></div>
+            <div class="control-group">
+              <label class="control-label" for="conv-format"><span>Target format</span></label>
+              <select id="conv-format">
+                <option value="webp" selected>WebP (small files for the web)</option>
+                <option value="png">PNG (lossless, keeps transparency)</option>
+                <option value="jpeg">JPEG / JPG (photos)</option>
+                <option value="bmp">BMP (uncompressed bitmap)</option>
+                <option value="ico">ICO (website favicon)</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label class="control-label" for="ico-size"><span>ICO size</span></label>
+              <select id="ico-size">
+                <option value="64" selected>64 × 64</option>
+                <option value="128">128 × 128</option>
+                <option value="256">256 × 256</option>
+              </select>
+              <p class="control-hint">Used only when the target format is ICO.</p>
+            </div>
+            <div class="control-group">
+              <label class="control-label" for="conv-quality"><span>Compression quality (WebP / JPEG)</span><span class="control-value" id="conv-qual-val">88%</span></label>
+              <input type="range" id="conv-quality" min="0.1" max="1.0" step="0.02" value="0.88" />
+            </div>
+            <p class="mono-stats" id="conv-stats">Calculating size…</p>
+            <button class="btn btn-primary btn-block" type="button" id="conv-download-btn">Convert &amp; download</button>
+          </div>
+          <div class="panel">
+            <div class="panel-title"><span>Output preview</span></div>
+            <div class="canvas-stage">
+              <canvas id="conv-preview-canvas" role="img" aria-label="Preview of the converted image"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel batch-panel spotlight">
+          <div class="panel-title"><span>Batch convert</span></div>
+          <p class="panel-note">Pick several images and convert them all to the format and quality selected above. Files are processed one by one in your browser; nothing is uploaded.</p>
+          <div class="batch-controls">
+            <div class="batch-field">
+              <label class="control-label" for="batch-file-input"><span>Images to convert</span></label>
+              <input type="file" id="batch-file-input" accept="image/*" multiple />
+            </div>
+            <button class="btn btn-primary" type="button" id="batch-download-btn">Convert &amp; download all</button>
+          </div>
+          <ul class="batch-list" id="batch-list"></ul>
+          <p class="batch-status" id="batch-status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="tool-pane" id="pane-resizer" role="tabpanel" aria-label="Image resizer">
+        <div class="studio-grid">
+          <div class="panel">
+            <div class="panel-title"><span>Dimensions &amp; presets</span></div>
+            <div class="control-row-2 control-group">
+              <div>
+                <label class="control-label" for="resize-w"><span>Width (px)</span></label>
+                <input type="number" id="resize-w" min="1" max="4096" value="640" />
+              </div>
+              <div>
+                <label class="control-label" for="resize-h"><span>Height (px)</span></label>
+                <input type="number" id="resize-h" min="1" max="4096" value="480" />
+              </div>
+            </div>
+            <div class="control-group">
+              <label class="toggle-chip"><input type="checkbox" id="resize-lock" checked /> Lock aspect ratio</label>
+            </div>
+            <div class="control-group">
+              <span class="control-label" id="preset-size-label"><span>Quick presets</span></span>
+              <div class="preset-size-grid" role="group" aria-labelledby="preset-size-label">
+                <button class="btn btn-glass btn-sm" type="button" data-preset-size="1080x1080">Instagram 1:1</button>
+                <button class="btn btn-glass btn-sm" type="button" data-preset-size="1280x720">YouTube thumbnail</button>
+                <button class="btn btn-glass btn-sm" type="button" data-preset-size="1200x630">Social preview 1200×630</button>
+                <button class="btn btn-glass btn-sm" type="button" data-preset-size="512x512">App icon 512</button>
+              </div>
+            </div>
+            <p class="mono-stats" id="resize-dims-label"></p>
+            <button class="btn btn-primary btn-block" type="button" id="resize-download-btn">Download resized PNG</button>
+          </div>
+          <div class="panel">
+            <div class="panel-title"><span>Resized preview</span></div>
+            <div class="canvas-stage">
+              <canvas id="resize-preview-canvas" role="img" aria-label="Preview of the resized image"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tool-pane" id="pane-filters" role="tabpanel" aria-label="Image filters">
+        <div class="studio-grid">
+          <div class="panel">
+            <div class="panel-title"><span>Filter controls</span></div>
+            <div class="control-group">
+              <label class="control-label" for="fx-mode"><span>Filter</span></label>
+              <select id="fx-mode">
+                <option value="halftone" selected>Halftone dot matrix</option>
+                <option value="pixelate">8-bit pixelate</option>
+                <option value="glitch">RGB chromatic glitch</option>
+                <option value="duotone">Violet–cyan duotone</option>
+                <option value="sobel">Sobel edge detection</option>
+                <option value="noir">High-contrast noir</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label class="control-label" for="fx-intensity"><span>Effect intensity</span><span class="control-value" id="fx-int-val">55%</span></label>
+              <input type="range" id="fx-intensity" min="5" max="100" step="1" value="55" />
+            </div>
+            <button class="btn btn-primary btn-block" type="button" id="fx-download-btn">Export filtered PNG</button>
+          </div>
+          <div class="panel">
+            <div class="panel-title"><span>Filter preview</span></div>
+            <div class="canvas-stage">
+              <canvas id="fx-preview-canvas" role="img" aria-label="Preview of the filtered image"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tool-pane" id="pane-palette" role="tabpanel" aria-label="Colour palette and Base64 encoder">
+        <div class="studio-grid">
+          <div class="panel">
+            <div class="panel-title">
+              <span>Dominant colours</span>
+              <button class="btn btn-outline-cyan btn-sm" type="button" id="copy-css-vars-btn">Copy CSS variables</button>
+            </div>
+            <p class="panel-note">Select a swatch to copy its HEX code.</p>
+            <div class="palette-grid" id="palette-grid"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-title">
+              <span>Base64 data URI</span>
+              <button class="btn btn-primary btn-sm" type="button" id="copy-base64-btn">Copy data URI</button>
+            </div>
+            <p class="panel-note">Embed the image directly in HTML or CSS. Best kept to small images — Base64 adds roughly a third to the file size.</p>
+            <label class="control-label" for="base64-output"><span>Data URI output</span></label>
+            <textarea id="base64-output" class="mono-input" rows="10" readonly></textarea>
+          </div>
+        </div>
+      </section>
     </div>
-
-    <div class="tool-tabs-nav">
-      <button class="tool-nav-btn active" data-pane="pane-converter">1. Format Converter &amp; Compressor</button>
-      <button class="tool-nav-btn" data-pane="pane-resizer">2. Precision Resizer &amp; Presets</button>
-      <button class="tool-nav-btn" data-pane="pane-filters">3. CyberFX &amp; Halftone Lab</button>
-      <button class="tool-nav-btn" data-pane="pane-palette">4. Color Palette &amp; Base64</button>
-    </div>
-
-    <section class="tool-pane active" id="pane-converter">
-      <div class="studio-grid">
-        <div class="panel">
-          <div class="panel-title"><span>Format &amp; Compression</span></div>
-          <div class="control-group">
-            <label class="control-label" for="conv-format"><span>Target File Format</span></label>
-            <select id="conv-format">
-              <option value="webp" selected>WebP (Next-Gen Web Optimized)</option>
-              <option value="png">PNG (Lossless Alpha Transparency)</option>
-              <option value="jpeg">JPEG / JPG (Universal Photo)</option>
-              <option value="bmp">BMP (Uncompressed Bitmap)</option>
-              <option value="ico">ICO (64×64 Website Favicon)</option>
-            </select>
-          </div>
-          <div class="control-group">
-            <label class="control-label" for="conv-quality">
-              <span>Compression Quality (WebP / JPEG)</span>
-              <span class="control-value" id="conv-qual-val">88%</span>
-            </label>
-            <input type="range" id="conv-quality" min="0.1" max="1.0" step="0.02" value="0.88"/>
-          </div>
-          <p id="conv-stats" style="font-family:var(--font-mono);font-size:0.8rem;color:var(--neon-cyan);margin-bottom:16px;">Calculating size...</p>
-          <button class="btn btn-cyber" id="conv-download-btn" style="width:100%;">Convert &amp; Download File</button>
-        </div>
-        <div class="panel">
-          <div class="panel-title"><span>Live Output Preview</span></div>
-          <div class="canvas-stage">
-            <canvas id="conv-preview-canvas"></canvas>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="tool-pane" id="pane-resizer">
-      <div class="studio-grid">
-        <div class="panel">
-          <div class="panel-title"><span>Dimensions &amp; Social Presets</span></div>
-          <div class="control-row-2 control-group">
-            <div>
-              <label class="control-label" for="resize-w"><span>Width (px)</span></label>
-              <input type="number" id="resize-w" min="1" max="4096" value="640"/>
-            </div>
-            <div>
-              <label class="control-label" for="resize-h"><span>Height (px)</span></label>
-              <input type="number" id="resize-h" min="1" max="4096" value="480"/>
-            </div>
-          </div>
-          <label class="toggle-chip" style="margin-bottom:16px;">
-            <input type="checkbox" id="resize-lock" checked/> Lock Original Aspect Ratio
-          </label>
-          <div class="control-group">
-            <span class="control-label">Quick Platform Presets</span>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-              <button class="btn btn-glass btn-sm" data-preset-size="1080x1080">Instagram 1:1</button>
-              <button class="btn btn-glass btn-sm" data-preset-size="1280x720">YouTube Thumb</button>
-              <button class="btn btn-glass btn-sm" data-preset-size="1200x630">OpenGraph OG</button>
-              <button class="btn btn-glass btn-sm" data-preset-size="512x512">App Icon 512</button>
-            </div>
-          </div>
-          <p id="resize-dims-label" style="font-family:var(--font-mono);font-size:0.8rem;color:var(--neon-cyan);margin-bottom:14px;"></p>
-          <button class="btn btn-cyber" id="resize-download-btn" style="width:100%;">Download Resized PNG</button>
-        </div>
-        <div class="panel">
-          <div class="panel-title"><span>High-DPI Bicubic Preview</span></div>
-          <div class="canvas-stage">
-            <canvas id="resize-preview-canvas"></canvas>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="tool-pane" id="pane-filters">
-      <div class="studio-grid">
-        <div class="panel">
-          <div class="panel-title"><span>Pixel Shader &amp; FX Controls</span></div>
-          <div class="control-group">
-            <label class="control-label" for="fx-mode"><span>Visual Shader Mode</span></label>
-            <select id="fx-mode">
-              <option value="halftone" selected>Neon Halftone Dot Matrix</option>
-              <option value="pixelate">8-Bit Retro Pixelate</option>
-              <option value="glitch">Cyberpunk RGB Chromatic Glitch</option>
-              <option value="duotone">Synthwave Violet-Cyan Duotone</option>
-              <option value="sobel">Sobel Neon Edge Detection</option>
-              <option value="noir">High-Contrast Cinema Noir</option>
-            </select>
-          </div>
-          <div class="control-group">
-            <label class="control-label" for="fx-intensity">
-              <span>Effect Intensity</span>
-              <span class="control-value" id="fx-int-val">55%</span>
-            </label>
-            <input type="range" id="fx-intensity" min="5" max="100" step="1" value="55"/>
-          </div>
-          <button class="btn btn-cyber" id="fx-download-btn" style="width:100%;">Export Filtered PNG</button>
-        </div>
-        <div class="panel">
-          <div class="panel-title"><span>Real-Time Shader Viewport</span></div>
-          <div class="canvas-stage">
-            <canvas id="fx-preview-canvas"></canvas>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="tool-pane" id="pane-palette">
-      <div class="studio-grid">
-        <div class="panel">
-          <div class="panel-title">
-            <span>Dominant Color Palette</span>
-            <button class="btn btn-outline-cyan btn-sm" id="copy-css-vars-btn">Copy CSS :root</button>
-          </div>
-          <p style="font-size:0.85rem;color:var(--text-secondary);">Click any extracted swatch below to copy its HEX code immediately.</p>
-          <div class="palette-grid" id="palette-grid"></div>
-        </div>
-        <div class="panel">
-          <div class="panel-title">
-            <span>Base64 Data URI Encoder</span>
-            <button class="btn btn-cyber btn-sm" id="copy-base64-btn">Copy Data URI</button>
-          </div>
-          <p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:10px;">Embed your image directly inside HTML <code>&lt;img src="..."&gt;</code> or CSS without external file requests.</p>
-          <textarea id="base64-output" rows="10" readonly style="font-family:var(--font-mono);font-size:0.75rem;"></textarea>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="footer">
     <div class="footer-grid">
       <div>
-        <a href="index.html" class="brand" style="margin-bottom:12px;">
-          <img src="assets/favicon.svg" alt="ASCIIVERSE Logo"/>
+        <a href="index.html" class="brand footer-brand">
+          <img src="assets/favicon.svg" alt="" width="34" height="34" />
           <span>ASCIIVERSE</span>
         </a>
-        <p style="color:var(--text-secondary);font-size:0.88rem;max-width:340px;">
-          Next-generation browser-native ASCII art generator, multi-version renderer, and universal image studio. Zero signups, zero server uploads, 100% free forever.
-        </p>
+        <p class="footer-about">A free browser-based ASCII art studio and image toolkit. No signup, and your images are processed locally on your device.</p>
       </div>
-      <div>
-        <h4>Studio Tools</h4>
+      <nav aria-label="Studio tools">
+        <h4>Studio tools</h4>
         <ul>
-          <li><a href="index.html#ascii-studio">Real-Time ASCII Studio</a></li>
-          <li><a href="index.html#ascii-studio">6-Version Variant Matrix</a></li>
-          <li><a href="tools.html">Format Converter (WebP/PNG/ICO)</a></li>
-          <li><a href="tools.html">CyberFX &amp; Halftone Lab</a></li>
+          <li><a href="index.html#ascii-studio">ASCII Studio</a></li>
+          <li><a href="index.html#ascii-studio">Six style variations</a></li>
+          <li><a href="tools.html">Format converter</a></li>
+          <li><a href="tools.html">Filters &amp; palette</a></li>
         </ul>
-      </div>
-      <div>
+      </nav>
+      <nav aria-label="Platform">
         <h4>Platform</h4>
         <ul>
-          <li><a href="about.html">How It Works &amp; Tech Stack</a></li>
-          <li><a href="contact.html">Contact &amp; Feedback</a></li>
-          <li><a href="sitemap.xml">XML Sitemap</a></li>
+          <li><a href="about.html">How it works</a></li>
+          <li><a href="contact.html">Contact &amp; feedback</a></li>
+          <li><a href="sitemap.xml">XML sitemap</a></li>
         </ul>
-      </div>
-      <div>
-        <h4>Legal &amp; Compliance</h4>
+      </nav>
+      <nav aria-label="Legal">
+        <h4>Legal</h4>
         <ul>
-          <li><a href="privacy.html">Privacy Policy</a></li>
-          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="privacy.html">Privacy policy</a></li>
+          <li><a href="terms.html">Terms of service</a></li>
         </ul>
-      </div>
+      </nav>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 ASCIIVERSE Studio. All pixel processing executes locally in your browser.</span>
-      <span>Built for Instant Vercel Edge Hosting • No Cookies Required for Processing</span>
+      <span>© 2026 ASCIIVERSE. Image processing happens locally in your browser.</span>
+      <span>Free to use · No account required</span>
     </div>
   </footer>
+
   <script src="assets/js/ui-core.js"></script>
-  <script src="assets/js/image-tools.js"></script>
+  <script type="module" src="assets/js/image-tools.js"></script>
 </body>
 </html>

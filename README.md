@@ -1,20 +1,64 @@
-# ASCIIVERSE — Futuristic Ultimate Image & ASCII Studio
+# ASCIIVERSE — Image to ASCII Art Studio
+
+A free, browser-based ASCII art studio and image toolkit. No signup, no
+backend: every image is processed locally in your browser with Canvas 2D and
+is never uploaded.
+
+Live site: https://asciiverse-ai.vercel.app/
+
 ![Preview](preview.png)
 
-A 100% free, zero-login, zero-backend, ultra-fast futuristic image processing and ASCII art studio engineered for instant deployment on **Vercel**.
+## ASCII Studio
 
-## Key Features
-- **Real-Time HTML5 Canvas ASCII Engine**: Converts any image into high-resolution ASCII art in milliseconds using typed pixel arrays (`Uint8ClampedArray`).
-![ASCI ART](/public/asci_art.png)
-- **6-Version Instant Variant Matrix**: Automatically generates 6 distinct visual styles simultaneously (True-Color HD, Matrix Bio-Green, Amber CRT, Classic Minimalist Dots, Cyberpunk Neon, Inverted Blueprint).
-- **Custom Character Ramps & Live Tuning**: Choose curated luminance ramps or type any custom character string; adjust resolution, font aspect ratio, brightness, contrast, saturation, gamma, invert, CRT scanlines, and phosphor glow.
-- **Interactive Before/After Split Lens**: Compare original pixels against live ASCII output with a draggable divider.
-- **Multi-Format Exports**: Export High-Res PNG, Transparent PNG, Scalable Vector SVG, Plain `.txt`, Standalone `.html`, or Copy to Clipboard.
-- **Complete Image Suite (`tools.html`)**:
-![Image Suit](public/tools_suit.png)
-  - Universal Format Converter & Compressor (PNG, JPEG, WebP, BMP, ICO)
-  - Precision Resizer & Social Media Aspect Presets
-  - CyberFX Filter Lab (8-Bit Pixelate, Halftone Dots, RGB Glitch, Synthwave Duotone, Sobel Edge Detect, Noir)
-  - Dominant Color Palette Extractor (HEX/RGB/CSS Variables) & Base64 Data URI Encoder
-- **SEO & Google Search Ready**: Includes semantic HTML5 pages (`about.html`, `privacy.html`, `terms.html`, `contact.html`), JSON-LD structured data, `sitemap.xml`, `robots.txt`, and `vercel.json`.
+- Drag & drop, paste from clipboard, browse, or start from a built-in sample
+- Seven style presets plus custom character ramps and colour modes
+- Live controls: resolution, glyph size, brightness, contrast, saturation,
+  invert, reverse ramp, CRT scanlines, glow, transparent background
+- Rotate and flip the source image
+- Before/after split view (draggable and keyboard-operable) and a
+  six-style comparison view
+- Exports: PNG (1x/2x/3x), SVG, TXT, standalone HTML, copy ASCII or SVG
+- Settings persist in `localStorage` and can be shared as a link
+- Keyboard shortcuts: `1`/`2`/`3` switch views, `R` resets, `S` copies a
+  share link
 
+## Image Suite (`tools.html`)
+
+- Format converter & compressor: WebP, PNG, JPEG, real 24-bit BMP, and real
+  ICO favicons (64/128/256) — including batch conversion of up to 20 files
+- Resizer with social-media presets and aspect-ratio lock
+- Filters: halftone, pixelate, RGB glitch, duotone, Sobel edge detect, noir
+- Dominant colour palette extractor (HEX/RGB/CSS variables) and Base64
+  data-URI encoder
+
+## Tech
+
+Plain HTML, CSS and JavaScript — no framework, no build step. Shared pure
+logic (character ramps, luminance mapping, BMP/ICO encoders, settings
+encode/decode, presets) lives in `assets/js/core.mjs` as an ES module used by
+both the browser pages and the Node test suite. Deployed as a static site on
+Vercel (`vercel.json`).
+
+There is no AI or machine learning involved: it is deterministic pixel
+processing (sampling, luminance mapping, colour transforms) running on your
+device.
+
+## Develop
+
+Serve the folder with any static server, e.g.:
+
+```sh
+python3 -m http.server 8000
+# open http://localhost:8000
+```
+
+Run the unit tests (Node 20+, zero dependencies):
+
+```sh
+npm test
+```
+
+## Feedback
+
+Bug reports and feature requests are welcome as
+[GitHub issues](https://github.com/mohsinali629/asciiverse/issues).

@@ -1,157 +1,71 @@
 /* ==========================================================================
-   ASCIIVERSE — Core UI, Cyber Preloader, 3D Hero Canvas & Procedural Samples
+   ASCIIVERSE — shared UI: toasts, procedural demo images, navigation,
+   scroll reveal, spotlight tracking, hero canvas, contact form.
+   Classic script, loaded before the module scripts. Defines
+   window.showToast and window.generateDemoImage immediately so later
+   scripts can rely on them.
    ========================================================================== */
 
 (function () {
-  function hidePreloader() {
-    const loader = document.getElementById("cyber-preloader");
-    if (loader && !loader.classList.contains("hidden")) {
-      loader.classList.add("hidden");
-    }
-  }
-  window.addEventListener("DOMContentLoaded", () => setTimeout(hidePreloader, 450));
-  window.addEventListener("load", () => setTimeout(hidePreloader, 250));
-  setTimeout(hidePreloader, 1600);
+  "use strict";
+  if (typeof window === "undefined" || typeof document === "undefined") return;
 
-  document.addEventListener("DOMContentLoaded", () => {
-    const menuBtn = document.getElementById("mobile-menu-btn");
-    const navLinks = document.getElementById("nav-links");
-    if (menuBtn && navLinks) {
-      menuBtn.addEventListener("click", () => {
-        navLinks.classList.toggle("open");
-      });
-    }
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    document.querySelectorAll(".tilt-card").forEach((card) => {
-      card.addEventListener("mousemove", (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-        card.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-4px)`;
-      });
-      card.addEventListener("mouseleave", () => {
-        card.style.transform = "";
-      });
-    });
-
-    const heroCanvas = document.getElementById("hero-3d-canvas");
-    if (heroCanvas) {
-      initHero3D(heroCanvas);
-    }
-  });
-
-  function initHero3D(canvas) {
-    const ctx = canvas.getContext("2d");
-    let width = (canvas.width = canvas.offsetWidth);
-    let height = (canvas.height = canvas.offsetHeight);
-
-    let mouseX = 0;
-    let mouseY = 0;
-
-    window.addEventListener("resize", () => {
-      if (!canvas) return;
-      width = canvas.width = canvas.offsetWidth;
-      height = canvas.height = canvas.offsetHeight;
-    });
-
-    window.addEventListener("mousemove", (e) => {
-      mouseX = (e.clientX / window.innerWidth - 0.5) * 1.4;
-      mouseY = (e.clientY / window.innerHeight - 0.5) * 1.4;
-    });
-
-    const points = [];
-    const rings = 26;
-    const segs = 36;
-    const R = 175;
-    const r = 68;
-
-    for (let i = 0; i < rings; i++) {
-      const theta = (i / rings) * Math.PI * 2;
-      for (let j = 0; j < segs; j++) {
-        const phi = (j / segs) * Math.PI * 2;
-        const x = (R + r * Math.cos(phi)) * Math.cos(theta);
-        const y = (R + r * Math.cos(phi)) * Math.sin(theta);
-        const z = r * Math.sin(phi);
-        points.push({ x, y, z, color: (i + j) % 3 === 0 ? "#00f5d4" : (i % 2 === 0 ? "#3b82f6" : "#a855f7") });
-      }
-    }
-
-    let angleX = 0.4;
-    let angleY = 0.2;
-
-    function render() {
-      ctx.clearRect(0, 0, width, height);
-
-      angleY += 0.0045 + mouseX * 0.006;
-      angleX += 0.0025 + mouseY * 0.006;
-
-      const cosY = Math.cos(angleY);
-      const sinY = Math.sin(angleY);
-      const cosX = Math.cos(angleX);
-      const sinX = Math.sin(angleX);
-
-      const cx = width * 0.5;
-      const cy = height * 0.48;
-      const fov = 520;
-
-      for (let i = 0; i < points.length; i++) {
-        const p = points[i];
-        const x1 = p.x * cosY - p.z * sinY;
-        const z1 = p.z * cosY + p.x * sinY;
-        const y2 = p.y * cosX - z1 * sinX;
-        const z2 = z1 * cosX + p.y * sinX;
-
-        const scale = fov / (fov + z2 + 240);
-        const sx = cx + x1 * scale;
-        const sy = cy + y2 * scale;
-        const alpha = Math.max(0.08, Math.min(0.75, scale * 0.65));
-
-        ctx.fillStyle = p.color;
-        ctx.globalAlpha = alpha;
-        ctx.fillRect(sx, sy, Math.max(1.5, scale * 2.4), Math.max(1.5, scale * 2.4));
-      }
-
-      ctx.globalAlpha = 1;
-      requestAnimationFrame(render);
-    }
-
-    render();
-  }
+  /* ------------------------------ toasts ------------------------------ */
 
   window.showToast = function (message) {
-    let container = document.getElementById("toast-container");
+    var container = document.getElementById("toast-container");
     if (!container) {
       container = document.createElement("div");
       container.id = "toast-container";
       document.body.appendChild(container);
     }
-    const toast = document.createElement("div");
+    container.setAttribute("aria-live", "polite");
+    container.setAttribute("aria-atomic", "false");
+
+    var toast = document.createElement("div");
     toast.className = "toast";
-    toast.textContent = message;
+    toast.textContent = String(message);
     container.appendChild(toast);
-    setTimeout(() => {
+
+    window.setTimeout(function () {
       toast.style.opacity = "0";
       toast.style.transform = "translateY(10px)";
-      toast.style.transition = "all 0.25s ease";
-      setTimeout(() => toast.remove(), 260);
-    }, 2800);
+      toast.style.transition = "opacity 0.25s ease, transform 0.25s ease";
+      window.setTimeout(function () {
+        toast.remove();
+      }, 260);
+    }, 3000);
   };
 
-  window.generateDemoImage = function (preset = "cyber-portrait") {
-    const c = document.createElement("canvas");
+  /* ------------------------- procedural demo art ----------------------- */
+  /* Returns a 640×480 canvas. Keys: cyber-portrait (default), synthwave,
+     quantum-orb. Unknown keys fall back to cyber-portrait. */
+
+  window.generateDemoImage = function (preset) {
+    var c = document.createElement("canvas");
     c.width = 640;
     c.height = 480;
-    const ctx = c.getContext("2d");
+    var ctx = c.getContext("2d");
 
     if (preset === "synthwave") {
-      const sky = ctx.createLinearGradient(0, 0, 0, 320);
+      var sky = ctx.createLinearGradient(0, 0, 0, 320);
       sky.addColorStop(0, "#070318");
       sky.addColorStop(0.55, "#2b094c");
       sky.addColorStop(1, "#ec4899");
       ctx.fillStyle = sky;
       ctx.fillRect(0, 0, 640, 480);
 
-      const sunGrad = ctx.createLinearGradient(0, 80, 0, 290);
+      // Stars
+      ctx.fillStyle = "rgba(255,255,255,0.85)";
+      for (var i = 0; i < 90; i++) {
+        var sx = (i * 173) % 640;
+        var sy = (i * 97) % 190;
+        ctx.fillRect(sx, sy, i % 5 === 0 ? 2.4 : 1.3, i % 5 === 0 ? 2.4 : 1.3);
+      }
+
+      var sunGrad = ctx.createLinearGradient(0, 80, 0, 290);
       sunGrad.addColorStop(0, "#fde047");
       sunGrad.addColorStop(0.5, "#f97316");
       sunGrad.addColorStop(1, "#ec4899");
@@ -161,7 +75,7 @@
       ctx.fill();
 
       ctx.fillStyle = "#1d0638";
-      for (let y = 215; y < 320; y += 16) {
+      for (var y = 215; y < 320; y += 16) {
         ctx.fillRect(190, y, 260, (y - 200) * 0.08 + 2);
       }
 
@@ -181,23 +95,28 @@
       ctx.fillRect(0, 310, 640, 170);
       ctx.strokeStyle = "#00f5d4";
       ctx.lineWidth = 2;
-      for (let y = 310; y <= 480; y += 22) {
+      for (var gy = 310; gy <= 480; gy += 22) {
         ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(640, y);
+        ctx.moveTo(0, gy);
+        ctx.lineTo(640, gy);
         ctx.stroke();
       }
-      for (let x = -300; x <= 940; x += 65) {
+      for (var gx = -300; gx <= 940; gx += 65) {
         ctx.beginPath();
         ctx.moveTo(320, 310);
-        ctx.lineTo(x, 480);
+        ctx.lineTo(gx, 480);
         ctx.stroke();
       }
     } else if (preset === "quantum-orb") {
       ctx.fillStyle = "#050811";
       ctx.fillRect(0, 0, 640, 480);
 
-      const glow = ctx.createRadialGradient(320, 240, 20, 320, 240, 220);
+      ctx.fillStyle = "rgba(255,255,255,0.8)";
+      for (var s = 0; s < 110; s++) {
+        ctx.fillRect((s * 149) % 640, (s * 211) % 480, s % 7 === 0 ? 2.2 : 1.2, s % 7 === 0 ? 2.2 : 1.2);
+      }
+
+      var glow = ctx.createRadialGradient(320, 240, 20, 320, 240, 220);
       glow.addColorStop(0, "rgba(0, 245, 212, 0.95)");
       glow.addColorStop(0.35, "rgba(59, 130, 246, 0.65)");
       glow.addColorStop(0.7, "rgba(168, 85, 247, 0.25)");
@@ -205,7 +124,7 @@
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, 640, 480);
 
-      const sphere = ctx.createRadialGradient(275, 190, 15, 320, 240, 145);
+      var sphere = ctx.createRadialGradient(275, 190, 15, 320, 240, 145);
       sphere.addColorStop(0, "#ffffff");
       sphere.addColorStop(0.25, "#00f5d4");
       sphere.addColorStop(0.65, "#2563eb");
@@ -227,7 +146,7 @@
       ctx.ellipse(320, 240, 215, 58, 0.42, 0, Math.PI * 2);
       ctx.stroke();
     } else {
-      const bg = ctx.createRadialGradient(320, 220, 30, 320, 240, 360);
+      var bg = ctx.createRadialGradient(320, 220, 30, 320, 240, 360);
       bg.addColorStop(0, "#172554");
       bg.addColorStop(0.6, "#090d1a");
       bg.addColorStop(1, "#03050a");
@@ -246,7 +165,7 @@
       ctx.arc(320, 235, 182, 0, Math.PI * 2);
       ctx.stroke();
 
-      const headGrad = ctx.createLinearGradient(220, 110, 420, 380);
+      var headGrad = ctx.createLinearGradient(220, 110, 420, 380);
       headGrad.addColorStop(0, "#e2e8f0");
       headGrad.addColorStop(0.5, "#64748b");
       headGrad.addColorStop(1, "#1e293b");
@@ -260,13 +179,17 @@
       ctx.bezierCurveTo(215, 185, 235, 105, 320, 105);
       ctx.fill();
 
-      const visor = ctx.createLinearGradient(235, 200, 405, 225);
+      var visor = ctx.createLinearGradient(235, 200, 405, 225);
       visor.addColorStop(0, "#00f5d4");
       visor.addColorStop(0.5, "#ffffff");
       visor.addColorStop(1, "#ec4899");
       ctx.fillStyle = visor;
       ctx.beginPath();
-      ctx.roundRect(242, 195, 156, 36, 12);
+      if (typeof ctx.roundRect === "function") {
+        ctx.roundRect(242, 195, 156, 36, 12);
+      } else {
+        ctx.rect(242, 195, 156, 36);
+      }
       ctx.fill();
 
       ctx.fillStyle = "#334155";
@@ -278,4 +201,270 @@
 
     return c;
   };
+
+  /* ------------------------------- hero -------------------------------- */
+  /* Point-cloud torus. Pauses when off-screen or when the tab is hidden;
+     under prefers-reduced-motion it draws a single static frame. */
+
+  function initHero(canvas) {
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    var width = 0;
+    var height = 0;
+    var mouseX = 0;
+    var mouseY = 0;
+    var angleX = 0.4;
+    var angleY = 0.2;
+    var rafId = null;
+    var onScreen = true;
+
+    var points = [];
+    var rings = 26;
+    var segs = 36;
+    var R = 175;
+    var r = 68;
+    for (var i = 0; i < rings; i++) {
+      var theta = (i / rings) * Math.PI * 2;
+      for (var j = 0; j < segs; j++) {
+        var phi = (j / segs) * Math.PI * 2;
+        points.push({
+          x: (R + r * Math.cos(phi)) * Math.cos(theta),
+          y: (R + r * Math.cos(phi)) * Math.sin(theta),
+          z: r * Math.sin(phi),
+          color: (i + j) % 3 === 0 ? "#00f5d4" : i % 2 === 0 ? "#3b82f6" : "#a855f7",
+        });
+      }
+    }
+
+    function resize() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = canvas.offsetWidth;
+      height = canvas.offsetHeight;
+      canvas.width = Math.max(1, Math.round(width * dpr));
+      canvas.height = Math.max(1, Math.round(height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawFrame() {
+      if (!width || !height) return;
+      ctx.clearRect(0, 0, width, height);
+      var cosY = Math.cos(angleY);
+      var sinY = Math.sin(angleY);
+      var cosX = Math.cos(angleX);
+      var sinX = Math.sin(angleX);
+      var cx = width * 0.5;
+      var cy = height * 0.48;
+      var fov = 520;
+
+      for (var k = 0; k < points.length; k++) {
+        var p = points[k];
+        var x1 = p.x * cosY - p.z * sinY;
+        var z1 = p.z * cosY + p.x * sinY;
+        var y2 = p.y * cosX - z1 * sinX;
+        var z2 = z1 * cosX + p.y * sinX;
+        var scale = fov / (fov + z2 + 240);
+        var size = Math.max(1.5, scale * 2.4);
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = Math.max(0.08, Math.min(0.75, scale * 0.65));
+        ctx.fillRect(cx + x1 * scale, cy + y2 * scale, size, size);
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function shouldAnimate() {
+      return onScreen && !document.hidden && !reducedMotion.matches;
+    }
+
+    function tick() {
+      rafId = null;
+      if (!shouldAnimate()) return;
+      angleY += 0.0045 + mouseX * 0.006;
+      angleX += 0.0025 + mouseY * 0.006;
+      drawFrame();
+      rafId = window.requestAnimationFrame(tick);
+    }
+
+    function updateRunning() {
+      if (shouldAnimate()) {
+        if (rafId === null) rafId = window.requestAnimationFrame(tick);
+      } else {
+        if (rafId !== null) {
+          window.cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        if (reducedMotion.matches) drawFrame(); // one static frame
+      }
+    }
+
+    resize();
+    drawFrame();
+    updateRunning();
+
+    window.addEventListener("resize", function () {
+      resize();
+      drawFrame();
+    });
+    window.addEventListener(
+      "mousemove",
+      function (e) {
+        mouseX = (e.clientX / window.innerWidth - 0.5) * 1.4;
+        mouseY = (e.clientY / window.innerHeight - 0.5) * 1.4;
+      },
+      { passive: true }
+    );
+    document.addEventListener("visibilitychange", updateRunning);
+    if (typeof reducedMotion.addEventListener === "function") {
+      reducedMotion.addEventListener("change", updateRunning);
+    }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(
+        function (entries) {
+          onScreen = entries[0].isIntersecting;
+          updateRunning();
+        },
+        { threshold: 0.02 }
+      ).observe(canvas);
+    }
+  }
+
+  /* ----------------------------- contact ------------------------------- */
+  /* No backend and no invented email address: the form opens a pre-filled
+     GitHub issue in a new tab. Nothing is sent by this site. */
+
+  function initContactForm(form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var field = function (id, name) {
+        var byId = document.getElementById(id);
+        if (byId) return byId.value.trim();
+        var byName = form.elements.namedItem(name);
+        return byName ? String(byName.value || "").trim() : "";
+      };
+      var name = field("c-name", "name");
+      var topic = field("c-topic", "topic");
+      var message = field("c-msg", "message");
+
+      var title = (topic ? "[" + topic + "] " : "") + (name ? "Message from " + name : "Message from the ASCIIVERSE site");
+      var bodyLines = [];
+      if (name) bodyLines.push("Name: " + name);
+      if (topic) bodyLines.push("Topic: " + topic);
+      bodyLines.push("", message);
+
+      var url =
+        "https://github.com/mohsinali629/asciiverse/issues/new" +
+        "?title=" + encodeURIComponent(title.slice(0, 200)) +
+        "&body=" + encodeURIComponent(bodyLines.join("\n"));
+
+      var opened = window.open(url, "_blank", "noopener");
+      if (opened) {
+        window.showToast("Opening GitHub to file your message — nothing was sent by this site.");
+      } else {
+        window.showToast("Your browser blocked the GitHub tab — nothing was sent by this site.");
+      }
+    });
+  }
+
+  /* ------------------------------- init -------------------------------- */
+
+  function init() {
+    // Mobile navigation
+    var menuBtn = document.getElementById("mobile-menu-btn");
+    var navLinks = document.getElementById("nav-links");
+    if (menuBtn && navLinks) {
+      menuBtn.setAttribute("aria-expanded", "false");
+      if (!menuBtn.getAttribute("aria-controls")) menuBtn.setAttribute("aria-controls", "nav-links");
+      menuBtn.addEventListener("click", function () {
+        var open = navLinks.classList.toggle("open");
+        menuBtn.setAttribute("aria-expanded", String(open));
+      });
+      navLinks.addEventListener("click", function (e) {
+        if (e.target.closest("a")) {
+          navLinks.classList.remove("open");
+          menuBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && navLinks.classList.contains("open")) {
+          navLinks.classList.remove("open");
+          menuBtn.setAttribute("aria-expanded", "false");
+          menuBtn.focus();
+        }
+      });
+    }
+
+    // Navbar shadow once the page is scrolled
+    var nav = document.querySelector(".navbar");
+    if (nav) {
+      var onScroll = function () {
+        nav.classList.toggle("scrolled", window.scrollY > 8);
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+    }
+
+    // Scroll reveal
+    var revealEls = document.querySelectorAll(".reveal");
+    if (reducedMotion.matches || !("IntersectionObserver" in window)) {
+      revealEls.forEach(function (el) {
+        el.classList.add("revealed");
+      });
+    } else if (revealEls.length) {
+      var revealObserver = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("revealed");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      );
+      revealEls.forEach(function (el) {
+        revealObserver.observe(el);
+      });
+    }
+
+    // Spotlight pointer tracking (--mx / --my in px, relative to the element)
+    document.querySelectorAll(".spotlight").forEach(function (el) {
+      el.addEventListener(
+        "pointermove",
+        function (e) {
+          var rect = el.getBoundingClientRect();
+          el.style.setProperty("--mx", e.clientX - rect.left + "px");
+          el.style.setProperty("--my", e.clientY - rect.top + "px");
+        },
+        { passive: true }
+      );
+    });
+
+    // Tilt cards (kept from the previous design; off for reduced motion)
+    if (!reducedMotion.matches && window.matchMedia("(pointer: fine)").matches) {
+      document.querySelectorAll(".tilt-card").forEach(function (card) {
+        card.addEventListener("mousemove", function (e) {
+          var rect = card.getBoundingClientRect();
+          var x = (e.clientX - rect.left) / rect.width - 0.5;
+          var y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform =
+            "perspective(900px) rotateY(" + x * 8 + "deg) rotateX(" + -y * 8 + "deg) translateY(-4px)";
+        });
+        card.addEventListener("mouseleave", function () {
+          card.style.transform = "";
+        });
+      });
+    }
+
+    var heroCanvas = document.getElementById("hero-3d-canvas");
+    if (heroCanvas) initHero(heroCanvas);
+
+    var contactForm = document.getElementById("contact-form");
+    if (contactForm) initContactForm(contactForm);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
 })();
